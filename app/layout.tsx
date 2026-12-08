@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     description:
       'Portfolio profesional especializado en análisis de datos, desarrollo FullStack y soluciones de Business Intelligence.',
     images: ['/og-image.jpg'],
-    creator: '@kalashdev',
+    creator: '@kalash_BG',
   },
   robots: {
     index: true,
