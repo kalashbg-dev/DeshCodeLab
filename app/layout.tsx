@@ -1,6 +1,6 @@
 import type React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Schibsted_Grotesk, IBM_Plex_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import '@/styles/globals.css';
 import { LanguageProvider } from '@/context/language-context';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -8,15 +8,17 @@ import { Toaster } from '@/components/ui/toaster';
 import WhatsAppButton from '@/components/whatsapp-button';
 
 // Configuración de fuentes optimizada
-const schibsted = Schibsted_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '700'],
+const schibsted = localFont({
+  src: [
+    { path: './fonts/schibsted-grotesk-latin-400-normal.woff2', weight: '400' },
+    { path: './fonts/schibsted-grotesk-latin-700-normal.woff2', weight: '700' },
+  ],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
+const plexMono = localFont({
+  src: './fonts/ibm-plex-mono-latin-400-normal.woff2',
   weight: '400',
   variable: '--font-mono',
   display: 'swap',
@@ -24,7 +26,7 @@ const plexMono = IBM_Plex_Mono({
 
 // Metadatos SEO mejorados
 export const metadata: Metadata = {
-  metadataBase: new URL('https://deshcodelab.com'),
+  metadataBase: new URL('https://www.deshcode.com'),
   title: {
     default: 'Kalashnikov Bello | Data Analyst & FullStack Developer',
     template: '%s | DeshCode Lab',
@@ -56,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_ES',
-    url: 'https://deshcodelab.com',
+    url: 'https://www.deshcode.com',
     siteName: 'DeshCode Lab',
     title: 'Kalashnikov Bello | Data Analyst & FullStack Developer',
     description:
@@ -76,7 +78,7 @@ export const metadata: Metadata = {
     description:
       'Portfolio profesional especializado en análisis de datos, desarrollo FullStack y soluciones de Business Intelligence.',
     images: ['/og-image.jpg'],
-    creator: '@kalashdev',
+    creator: '@kalash_BG',
   },
   robots: {
     index: true,
@@ -94,11 +96,7 @@ export const metadata: Metadata = {
     yandex: 'your-yandex-verification-code',
   },
   alternates: {
-    canonical: 'https://deshcodelab.com',
-    languages: {
-      'es-ES': 'https://deshcodelab.com/es',
-      'en-US': 'https://deshcodelab.com/en',
-    },
+    canonical: 'https://www.deshcode.com',
   },
   category: 'technology',
   classification: 'Portfolio profesional',
@@ -184,10 +182,10 @@ export default function RootLayout({
               jobTitle: 'Data Analyst & FullStack Developer',
               description:
                 'Especialista en análisis de datos, desarrollo FullStack y soluciones de Business Intelligence',
-              url: 'https://deshcodelab.com',
+              url: 'https://www.deshcode.com',
               sameAs: [
-                'https://github.com/kalashdev',
-                'https://linkedin.com/in/kalashnikov-bello',
+                'https://github.com/kalashbg-dev',
+                'https://linkedin.com/in/kalashbg',
               ],
               worksFor: {
                 '@type': 'Organization',
