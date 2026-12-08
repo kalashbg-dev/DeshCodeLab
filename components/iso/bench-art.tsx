@@ -2,9 +2,13 @@ import { boxCorners, fitProjection, slabOf } from './iso-kit';
 import { Solid } from './react/draw';
 import { BENCH_VIEW } from './bench-view';
 
-const P = fitProjection(boxCorners({ x: 0, y: 0, w: 124, d: 44, r: 0 }, 0, 42), BENCH_VIEW.width, BENCH_VIEW.height, {
-  pad: 8,
-});
+// Fit to the base plate and the tallest parts only, so no empty air is framed.
+const BOUNDS = [
+  ...boxCorners({ x: 0, y: 0, w: 124, d: 44, r: 0 }, 0, 4),
+  ...boxCorners({ x: 8, y: 8, w: 26, d: 29, r: 0 }, 4, 13),
+  ...boxCorners({ x: 97, y: 9, w: 4, d: 26, r: 0 }, 7, 37),
+];
+const P = fitProjection(BOUNDS, BENCH_VIEW.width, BENCH_VIEW.height, { pad: 20 });
 
 const box = (x: number, y: number, w: number, d: number, z: number, h: number) =>
   slabOf({ x, y, w, d, r: 0 }, z, h, P, 0);
