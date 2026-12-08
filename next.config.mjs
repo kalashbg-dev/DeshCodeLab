@@ -70,7 +70,7 @@ const nextConfig = {
 
   // Configuración experimental moderna
   experimental: {
-    optimizePackageImports: ['framer-motion', 'lucide-react'],
+    optimizePackageImports: ['lucide-react'],
   },
 
   // Configuración de TypeScript
