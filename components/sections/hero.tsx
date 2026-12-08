@@ -109,8 +109,6 @@ export default function Hero({ bench }: { bench: ReactNode }) {
             />
           </div>
           <figcaption className="mt-2 text-sm text-muted-foreground">
-            <span className="font-mono">{es ? 'Lámina 1' : 'Plate 1'}</span>
-            <br />
             Kalashnikov Bello, Barahona, DR
           </figcaption>
         </figure>
