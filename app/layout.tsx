@@ -136,9 +136,6 @@ export default function RootLayout({
       className={`${schibsted.variable} ${plexMono.variable} scroll-smooth`}
     >
       <head>
-        {/* Preload de imágenes críticas */}
-        <link rel="preload" as="image" href="/profile.webp" />
-        
         {/* Manifest para PWA */}
         <link rel="manifest" href="/manifest.json" />
         
