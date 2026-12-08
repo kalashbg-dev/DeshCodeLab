@@ -103,8 +103,6 @@ export const metadata: Metadata = {
   category: 'technology',
   classification: 'Portfolio profesional',
   other: {
-    'theme-color': '#3366cc',
-    'msapplication-TileColor': '#3366cc',
     'apple-mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-status-bar-style': 'default',
     'apple-mobile-web-app-title': 'DeshCode Lab',
@@ -119,8 +117,8 @@ export const viewport: Viewport = {
   userScalable: true,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#10141a' },
+    { media: '(prefers-color-scheme: light)', color: '#f8f6f1' },
+    { media: '(prefers-color-scheme: dark)', color: '#191715' },
   ],
 };
 
@@ -154,7 +152,7 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="DeshCode Lab" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-TileColor" content="#3366cc" />
+        <meta name="msapplication-TileColor" content="#f8f6f1" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
       </head>
       <body suppressHydrationWarning
