@@ -41,7 +41,12 @@ export default function Contact() {
     
     try {
       // Use the stored form data
-      await submitContactForm(state, formData)
+      const result = await submitContactForm(state, formData)
+      if (!result.success) {
+        const message = language === 'es' ? 'Error al enviar el mensaje' : 'Error sending message'
+        setState({ success: false, message, errors: result.errors || [] })
+        return
+      }
       setState({ success: true, message: language === 'es' ? '¡Mensaje enviado!' : 'Message sent!', errors: [] })
       // Reset the form using the stored reference
       form.reset()

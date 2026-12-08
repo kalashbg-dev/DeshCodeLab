@@ -22,6 +22,9 @@ type FormState = {
   }>
 }
 
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
+
 export async function submitContactForm(prevState: FormState, formData: FormData): Promise<FormState> {
   try {
     // Convert FormData to object
@@ -44,11 +47,11 @@ export async function submitContactForm(prevState: FormState, formData: FormData
       subject: `New Contact: ${validatedData.subject}`,
       html: `
         <h2>New Contact Form Submission</h2>
-        <p><strong>Name:</strong> ${validatedData.name}</p>
-        <p><strong>Email:</strong> ${validatedData.email}</p>
-        <p><strong>Subject:</strong> ${validatedData.subject}</p>
+        <p><strong>Name:</strong> ${escapeHtml(validatedData.name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(validatedData.email)}</p>
+        <p><strong>Subject:</strong> ${escapeHtml(validatedData.subject)}</p>
         <p><strong>Message:</strong></p>
-        <p>${validatedData.message.replace(/\n/g, '<br>')}</p>
+        <p>${escapeHtml(validatedData.message).replace(/\n/g, '<br>')}</p>
       `,
     })
 
