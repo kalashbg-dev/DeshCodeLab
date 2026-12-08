@@ -42,7 +42,8 @@ export default function Services({ art }: { art: Record<ServiceId, ReactNode> })
             <li
               key={service.id}
               id={`service-${service.id}`}
-              className="border-t border-border pt-6"
+              tabIndex={0}
+              className="iso-card border-t border-border pt-6"
               style={{ transitionDelay: `${i * 40}ms` }}
             >
               <figure>

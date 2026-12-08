@@ -35,12 +35,12 @@ Figure tones (Figs. 2-5 only, never UI):
 
 | var | light | dark |
 |---|---|---|
-| --fig-larimar (lead) | 191 52% 42% | 188 42% 52% |
-| --fig-strong | 191 70% 28% | 191 55% 34% |
-| --fig-light | 191 38% 76% | 188 35% 72% |
-| --fig-soft | 191 18% 58% | 190 14% 48% |
-| --fig-slate (screens, frames) | 30 7% 30% | 30 6% 30% |
-| --fig-ink (text on the light tone) | 30 12% 10% | 30 12% 10% |
+| --fig-larimar (lead) | 191 58% 48% | 188 45% 50% |
+| --fig-coral | 12 72% 62% | 12 58% 58% |
+| --fig-amber | 38 82% 60% | 38 66% 55% |
+| --fig-sage | 140 24% 52% | 140 20% 46% |
+| --fig-slate (screens, frames) | 205 16% 30% | 205 14% 28% |
+| --fig-ink (text on amber) | 30 12% 10% | 30 12% 10% |
 
 The accent covers less than 5% of any viewport: focus, active nav item, link hover underline, selected figure part, primary button and the 1px margin rule. Replace every `text-yellow-400`, `text-green-500`, `text-red-500` and `white/`, `black/` literal with tokens. Contrast ratios must be checked with a tool in build step 1.
 
@@ -79,7 +79,7 @@ The accent covers less than 5% of any viewport: focus, active nav item, link hov
 **Footer.** Wordmark in ink, existing tagline and links, a "Revised" build date in mono, dynamic copyright year. "Made in the Dominican Republic" line stays without the heart. No blobs or scale.
 
 ## Figures (`components/iso/`, iso-figure kit)
-Geometry in server components; only the Fig. 1 selector is a client component. Each SVG has `<title>` and `<desc>`, and its readout is DOM text. Fig. 1 is prisms only, 8 KB or less: edges `--foreground`, faces `--muted` and `--card`, selection `--primary`. Figs. 2-5 are static scenes, 15 KB or less each: solids with three flat-shaded faces, flat glyphs drawn on iso planes, coloured with the figure tones, no gradients.
+Geometry in server components; only the Fig. 1 selector is a client component. Each SVG has `<title>` and `<desc>`, and its readout is DOM text. Fig. 1 is prisms only, 8 KB or less: edges `--foreground`, faces `--muted` and `--card`, selection `--primary`. Figs. 2-5 are static scenes, 15 KB or less each: solids with three flat-shaded faces, flat glyphs drawn on iso planes, coloured with the figure tones, no gradients. At rest they are line drawings like Fig. 1; on hover, focus or tap the figure tones appear and the key pieces lift 8px.
 
 - **Fig. 1, data-to-web bench (interactive).** Three stations on a base plate (row blocks, processing block, page slab) joined by a tray. Stations are a `radiogroup` named after the existing roles (Data Analyst, Web Developer, SEO). The selected one lights in larimar; the readout lists the matching service features and links to that instrument.
 - **Fig. 2, WordPress and SEO.** A search engine page: search bar, magnifying glass and stacked results, the first raised and marked #1, with an upward arrow.
