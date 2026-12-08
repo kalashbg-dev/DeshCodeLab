@@ -4,6 +4,7 @@ import { motion } from "framer-motion"
 import { Github, Linkedin, Mail, Heart, ArrowUp } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
 import { Button } from "@/components/ui/button"
+import { CONTACT_EMAIL } from "@/lib/utils"
 
 export default function Footer() {
   const { language } = useLanguage()
@@ -25,14 +26,13 @@ export default function Footer() {
     },
     {
       icon: Mail,
-      href: `mailto:${process.env.NEXT_PUBLIC_EMAIL}`,
+      href: `mailto:${CONTACT_EMAIL}`,
       label: "Email",
     },
   ]
 
   const quickLinks = [
     { href: "#about", label: { en: "About", es: "Acerca" } },
-    { href: "#skills", label: { en: "Skills", es: "Habilidades" } },
     { href: "#portfolio", label: { en: "Portfolio", es: "Portafolio" } },
     { href: "#services", label: { en: "Services", es: "Servicios" } },
     { href: "#contact", label: { en: "Contact", es: "Contacto" } },
@@ -124,7 +124,7 @@ export default function Footer() {
               <p className="text-muted-foreground">
                 <strong className="text-foreground">Email:</strong>
                 <br />
-                kalashbg.dev@gmail.com
+                {CONTACT_EMAIL}
               </p>
               <p className="text-muted-foreground">
                 <strong className="text-foreground">{language === "es" ? "Ubicación:" : "Location:"}</strong>
@@ -147,7 +147,7 @@ export default function Footer() {
             <span className="mx-2 flex items-center">
               {language === "es" ? "Hecho con" : "Made with"}
               <Heart className="h-4 w-4 text-red-500 mx-1" />
-              {language === "es" ? "en República Dominicana" : "in Dominican Republic"}
+              {language === "es" ? "en República Dominicana" : "in the Dominican Republic"}
             </span>
           </p>
 

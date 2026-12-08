@@ -2,6 +2,7 @@
 
 import { Resend } from 'resend'
 import { z } from 'zod'
+import { CONTACT_EMAIL } from '@/lib/utils'
 
 const contactFormSchema = z.object({
   name: z.string().min(1, 'Name is required'),
@@ -34,15 +35,11 @@ export async function submitContactForm(prevState: FormState, formData: FormData
       throw new Error('RESEND_API_KEY is not configured')
     }
     
-    if (!process.env.CONTACT_EMAIL) {
-      throw new Error('CONTACT_EMAIL is not configured')
-    }
-    
     const resend = new Resend(process.env.RESEND_API_KEY)
     
     const { error } = await resend.emails.send({
       from: 'onboarding@resend.dev',
-      to: process.env.CONTACT_EMAIL,
+      to: process.env.CONTACT_EMAIL || CONTACT_EMAIL,
       replyTo: validatedData.email,
       subject: `New Contact: ${validatedData.subject}`,
       html: `

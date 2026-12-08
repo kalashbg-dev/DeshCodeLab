@@ -7,6 +7,7 @@ import { useLanguage } from '@/context/language-context';
 import Image from 'next/image';
 import TypingAnimation from '@/components/ui/typing-animation';
 import { Button } from '@/components/ui/button';
+import { CONTACT_EMAIL } from '@/lib/utils';
 
 const SOCIAL_LINKS = [
   {
@@ -24,7 +25,7 @@ const SOCIAL_LINKS = [
   {
     name: 'Email',
     icon: Mail,
-    href: `mailto:${process.env.NEXT_PUBLIC_EMAIL || 'contact@deshcodelab.com'}`,
+    href: `mailto:${CONTACT_EMAIL}`,
     ariaLabel: 'Enviar email',
   },
 ];
@@ -129,7 +130,7 @@ export default function Hero() {
                   variant="outline"
                   size="lg"
                   onClick={() => {
-                     window.location.href = `mailto:${process.env.NEXT_PUBLIC_EMAIL || 'contact@deshcodelab.com'}`;
+                     window.location.href = `mailto:${CONTACT_EMAIL}`;
                   }}
                   className="px-8 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105 focus:ring-2 focus:ring-primary focus:ring-offset-2"
                   aria-label={heroContent.ctaSecondary}

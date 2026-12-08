@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Code, Zap, Users, Award } from "lucide-react"
+import { Code, Users, Award } from "lucide-react"
 import { useLanguage } from "@/context/language-context"
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
 import GlassCard from "@/components/ui/glass-card"
@@ -10,7 +10,6 @@ const stats = [
   { icon: Code, value: "10+", label: { es: "Proyectos", en: "Projects" } },
   { icon: Users, value: "15+", label: { es: "Clientes", en: "Clients" } },
   { icon: Award, value: "6+", label: { es: "Años", en: "Years" } },
-  { icon: Zap, value: "100%", label: { es: "Satisfacción", en: "Satisfaction" } },
 ]
 
 export default function About() {
@@ -61,7 +60,7 @@ export default function About() {
             initial={{ opacity: 0, x: 50 }}
             animate={isVisible ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="grid grid-cols-2 gap-6"
+            className="grid grid-cols-3 gap-3 sm:gap-6"
           >
             {stats.map((stat, index) => (
               <motion.div
@@ -70,7 +69,7 @@ export default function About() {
                 animate={isVisible ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
               >
-                <GlassCard className="p-6 text-center hover:scale-105 transition-transform duration-300">
+                <GlassCard className="p-3 sm:p-6 text-center hover:scale-105 transition-transform duration-300">
                   <div className="inline-flex items-center justify-center w-12 h-12 bg-primary/10 rounded-full mb-4">
                     <stat.icon className="h-6 w-6 text-primary" />
                   </div>

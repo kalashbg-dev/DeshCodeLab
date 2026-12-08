@@ -32,7 +32,7 @@ Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
 **Kalashnikov Bello**
 - 🐙 [GitHub](https://github.com/kalashdev)
 - 💼 [LinkedIn](https://linkedin.com/in/kalashnikov-bello)
-- 📧 [Email](mailto:contact@deshcodelab.com)
+- 📧 [Email](mailto:kalashbg.dev@gmail.com)
 - 🌐 [Portfolio](https://deshcodelab.com)
 
 ## 🙏 Agradecimientos

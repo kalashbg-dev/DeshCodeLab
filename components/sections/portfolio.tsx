@@ -18,7 +18,7 @@ const projects = [
       es: "Web de servicios de bienestar integral desarrollada en WordPress, enfocada en la accesibilidad del usuario y la gestión de citas mediante mensajería instantánea.",
     },
     image: "/feelthehealing.webp",
-    technologies: ["Wordpress", "Php", "CSS"],
+    technologies: ["WordPress", "PHP", "CSS"],
     category: "web",
     links: {
       demo: "https://feelthehealing.org",
@@ -64,7 +64,7 @@ const projects = [
     },
     image: "/converter.webp",
     technologies: [
-      "Typescript",
+      "TypeScript",
       "Tailwind CSS",
       "MongoDB",
       "Node.js",
