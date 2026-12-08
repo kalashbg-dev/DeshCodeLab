@@ -36,7 +36,7 @@ The accent covers less than 5% of any viewport: focus, active nav item, link hov
 ## Type
 - Schibsted Grotesk (next/font, latin, 400 and 700) for all text. IBM Plex Mono 400 only for identifiers and readouts (E-01, Fig. 2, dates). Mono is never an eyebrow above a heading.
 - Drop Outfit, Plus Jakarta Sans and JetBrains Mono, and the manual Google Fonts preconnect and dns-prefetch links.
-- Scale: meta 14px mono; body 16px/1.6, measure 65ch; lead and quotes 20px/1.5; h3 28px/1.15; h2 44px/1.05, max 24ch; h1 `clamp(3.5rem, 9vw, 8rem)`/0.95, tracking -0.03em.
+- Scale: meta 14px mono; body 16px/1.6, measure 65ch; lead and quotes 20px/1.5; h3 28px/1.15; h2 44px/1.05, max 24ch; h1 `clamp(3.5rem, 9vw, 8rem)`/0.95 (`clamp(3.5rem, 6.3vw, 6rem)` at 1024px and up, beside Fig. 1), tracking -0.03em.
 - `text-wrap: balance` on headings, `pretty` on body, `tabular-nums` on comparable figures, `font-synthesis: none`.
 
 ## Grid, spacing, borders
@@ -53,7 +53,7 @@ The accent covers less than 5% of any viewport: focus, active nav item, link hov
 ## Sections
 **Navbar.** One line, 64px, solid paper, bottom hairline once scrolled. Wordmark "DeshCode by KalashDEV" in ink as a real link to `#hero`. Active link has a 2px larimar underline. Language dropdown becomes an `ES / EN` pair with `aria-pressed`. Keep the theme toggle. Mobile sheet fades and translates 8px. No entrance animation.
 
-**Hero.** Server-rendered (remove `if (!mounted) return null`). Greeting as a plain lead line, then H1 "Kalashnikov / Bello". The typing roles become a static list. Keep the description. "Contactar por WhatsApp" is the only filled button; "Enviar Email", "CV (PDF)" (same per-language file), GitHub and LinkedIn are underlined links. The photo becomes Plate 1 (4:5, 240px, hairline frame), captioned "Kalashnikov Bello, Barahona, DR". Interactive Fig. 1 spans columns 7-12, full width on mobile. Remove the floating CV badge, tooltip and scroll arrow.
+**Hero.** Server-rendered. On desktop (1024px and up) the greeting, H1 "Kalashnikov / Bello", description and actions fill columns 3-7, and interactive Fig. 1 takes the top right (columns 8-12), entirely above the fold at 1280x800. The typing roles become a static list in the margin. "Contactar por WhatsApp" is the only filled button; "Enviar Email", "CV (PDF)" (same per-language file), GitHub and LinkedIn are underlined links. The photo is Plate 1 (4:5, 240px, hairline frame), captioned "Kalashnikov Bello, Barahona, DR", placed below the actions as secondary material. Below 1024px the order is headline, description, actions, Fig. 1, Plate 1. Remove the floating CV badge, tooltip and scroll arrow.
 
 **About.** H2 is the existing line "Transformo datos en soluciones web de alto rendimiento." "Enfoque Técnico" paragraph is the body. The four stats are a `<dl>` split by vertical hairlines, no icons or cards (see Q2).
 

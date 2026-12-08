@@ -18,10 +18,10 @@ export default function Hero({ bench }: { bench: ReactNode }) {
 
   return (
     <section id="hero" className="pb-16 pt-24 lg:pb-24 lg:pt-24" aria-labelledby="hero-title">
-      <div className="container grid gap-y-10 md:grid-cols-12 md:gap-x-6">
-        <div className="md:col-span-10 md:col-start-3 md:row-start-1 lg:col-span-7 lg:col-start-3 lg:self-end">
+      <div className="container grid gap-y-10 md:grid-cols-12 md:gap-x-6 lg:grid-rows-[auto_auto_1fr]">
+        <div className="md:col-span-10 md:col-start-3 md:row-start-1 lg:col-span-5 lg:col-start-3">
           <p className="mb-4 text-xl leading-normal">{es ? '¡Hola! Soy' : "Hello! I'm"}</p>
-          <h1 id="hero-title" className="text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.95] tracking-[-0.03em]">
+          <h1 id="hero-title" className="text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.95] tracking-[-0.03em] lg:text-[clamp(3.5rem,6.3vw,6rem)]">
             Kalashnikov
             <br />
             Bello
@@ -29,7 +29,7 @@ export default function Hero({ bench }: { bench: ReactNode }) {
         </div>
 
         <ul
-          className="space-y-2 text-sm text-muted-foreground md:col-span-2 md:col-start-1 md:row-span-4 md:row-start-1 md:border-r md:border-primary md:pr-4 lg:row-span-2 lg:row-start-1"
+          className="space-y-2 text-sm text-muted-foreground md:col-span-2 md:col-start-1 md:row-span-4 md:row-start-1 md:border-r md:border-primary md:pr-4 lg:row-span-3 lg:row-start-1"
           aria-label={es ? 'Especialidades' : 'Roles'}
         >
           {ROLES.map((role) => (
@@ -37,7 +37,7 @@ export default function Hero({ bench }: { bench: ReactNode }) {
           ))}
         </ul>
 
-        <div className="md:col-span-10 md:col-start-3 md:row-start-2 lg:col-span-4 lg:col-start-3">
+        <div className="md:col-span-10 md:col-start-3 md:row-start-2 lg:col-span-5 lg:col-start-3">
           <p className="max-w-[65ch] text-xl leading-normal">
             {es
               ? 'Desarrollo web y análisis de datos enfocados en el rendimiento y la conversión.'
@@ -89,7 +89,11 @@ export default function Hero({ bench }: { bench: ReactNode }) {
           </ul>
         </div>
 
-        <figure className="w-60 md:col-start-3 md:col-span-10 md:row-start-3 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:self-end lg:justify-self-end">
+        <div className="md:col-span-10 md:col-start-3 md:row-start-3 lg:col-span-5 lg:col-start-8 lg:row-span-3 lg:row-start-1">
+          <Bench art={bench} {...BENCH_VIEW} />
+        </div>
+
+        <figure className="w-60 md:col-span-10 md:col-start-3 md:row-start-4 lg:col-span-5 lg:col-start-3 lg:row-start-3">
           <div className="border border-border bg-card p-2">
             <Image
               src="/profile.webp"
@@ -110,10 +114,6 @@ export default function Hero({ bench }: { bench: ReactNode }) {
             Kalashnikov Bello, Barahona, DR
           </figcaption>
         </figure>
-
-        <div className="md:col-span-10 md:col-start-3 md:row-start-4 lg:col-span-6 lg:col-start-7 lg:row-start-2">
-          <Bench art={bench} {...BENCH_VIEW} />
-        </div>
       </div>
     </section>
   );

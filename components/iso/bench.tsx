@@ -41,7 +41,7 @@ export default function Bench({ art, width, height }: { art: ReactNode; width: n
       </figcaption>
 
       <svg
-        className="iso-svg my-4 lg:max-h-56"
+        className="iso-svg my-2"
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-labelledby="fig1-title fig1-desc"
