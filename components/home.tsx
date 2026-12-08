@@ -12,6 +12,7 @@ import Services from '@/components/sections/services';
 import Testimonials from '@/components/sections/testimonials';
 import Contact from '@/components/sections/contact';
 import Footer from '@/components/sections/footer';
+import type { ServiceId } from '@/lib/services';
 
 // Componente de error boundary
 const ErrorFallback = ({ error }: { error: Error }) => (
@@ -29,7 +30,7 @@ const ErrorFallback = ({ error }: { error: Error }) => (
   </div>
 );
 
-export default function Home({ bench }: { bench: ReactNode }) {
+export default function Home({ bench, figures }: { bench: ReactNode; figures: Record<ServiceId, ReactNode> }) {
   const [error] = useState<Error | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -59,7 +60,7 @@ export default function Home({ bench }: { bench: ReactNode }) {
         </section>
 
         <section id="services">
-          <Services />
+          <Services art={figures} />
         </section>
 
         <section id="testimonials">
