@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 import { submitContactForm } from "@/app/actions/contact"
+import { CONTACT_EMAIL } from "@/lib/utils"
 
 export default function Contact() {
   const { language } = useLanguage()
@@ -67,8 +68,8 @@ export default function Contact() {
     {
       icon: Mail,
       label: "Email",
-      value: process.env.NEXT_PUBLIC_EMAIL,
-      href: `mailto:${process.env.NEXT_PUBLIC_EMAIL}`,
+      value: CONTACT_EMAIL,
+      href: `mailto:${CONTACT_EMAIL}`,
     },
     {
       icon: Phone,

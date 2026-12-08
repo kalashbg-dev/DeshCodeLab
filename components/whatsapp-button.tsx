@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
 
   const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP
   const message =
-    language === "es" ? "Hola! Estoy interesado en tus servicios." : "Hello! I'm interested in your services."
+    language === "es" ? "¡Hola! Estoy interesado en tus servicios." : "Hello! I'm interested in your services."
 
   useEffect(() => {
     const handleScroll = () => {

@@ -11,14 +11,14 @@ const testimonials = [
   {
     id: 1,
     name: "Albert Cuevas",
-    role: { en: "Ingeniero Químico", es: "BS-Chemistry"},
-    company: " ",
+    role: { en: "BS-Chemistry", es: "Ingeniero Químico" },
+    company: "",
     image: "/albert.webp?height=80&width=80",
     rating: 4,
     link: "https://x.com/albertcuevas",
     content: {
       en: "Kalashnikov has been a great help to me as a financial and business advisor, and designed the logo and graphic line for our company for my wife.",
-      es: "Kalashnikov ha sido de gran ayuda para mi como asesor  y asistente de finanzas y negocios y diseñó para mi esposa el logo y linea gráfica de nuestra empresa.",
+      es: "Kalashnikov ha sido de gran ayuda para mí como asesor y asistente de finanzas y negocios y diseñó para mi esposa el logo y línea gráfica de nuestra empresa.",
     },
   },
   {
@@ -37,14 +37,14 @@ const testimonials = [
   {
     id: 3,
     name: "Nayeline Medina",
-    role: { en: "Medical Doctor & Consultant ", es: "Médico & Consultora" },
+    role: { en: "Medical Doctor & Consultant", es: "Médico & Consultora" },
     company: "Health Equity | Diversity and Inclusion",
     image: "/nay_profile.webp?height=80&width=80",
     rating: 4,
     link: "https://www.linkedin.com/in/nayelinemedina/",
     content: {
       en: "I am very happy with the service Kalash provides me, he is responsible, clear, and efficient. He has helped me optimize my consulting service with an interactive query management dashboard and is currently creating my website. Excellent professional.",
-      es: "Estoy muy contenta con el servivio que me brinda Kalash, es responsable, claro y eficiente. Me ha ayudado a optimizar mi servicio de consultoría con un dashboard interactivo de gestion de consultas y recientemente esta creando mi pagina web. Excelente profesional.",
+      es: "Estoy muy contenta con el servicio que me brinda Kalash, es responsable, claro y eficiente. Me ha ayudado a optimizar mi servicio de consultoría con un dashboard interactivo de gestión de consultas y recientemente está creando mi página web. Excelente profesional.",
     },
   },
 ]
@@ -112,7 +112,8 @@ export default function Testimonials() {
                     <div>
                       <h4 className="font-semibold text-primary">{testimonial.name}</h4>
                       <p className="text-sm text-muted-foreground">
-                        {language === "es" ? testimonial.role.es : testimonial.role.en}, {testimonial.company}
+                        {language === "es" ? testimonial.role.es : testimonial.role.en}
+                        {testimonial.company && `, ${testimonial.company}`}
                       </p>
                     </div>
                   </div>
