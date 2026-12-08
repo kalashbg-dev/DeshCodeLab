@@ -1,15 +1,26 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { ExternalLink, Github, Filter } from "lucide-react";
-import { useLanguage } from "@/context/language-context";
-import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
-import GlassCard from "@/components/ui/glass-card";
-import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { useLanguage } from "@/context/language-context";
+import { LINK } from "@/components/ui/link-class";
 
-const projects = [
+type Localized = { en: string; es: string };
+
+type Project = {
+  id: number;
+  title: string;
+  description: Localized;
+  image: string | Localized;
+  technologies: string[];
+  category: string;
+  links: { demo: string; github: string };
+  // Rendered only when filled with real values.
+  date?: string;
+  result?: Localized;
+};
+
+const projects: Project[] = [
   {
     id: 1,
     title: "Feel The Healing",
@@ -72,7 +83,7 @@ const projects = [
     ],
     category: "web",
     links: {
-      demo: `${process.env.NEXT_PUBLIC_CURRENCY_CONVERTER_DEMO}`,
+      demo: process.env.NEXT_PUBLIC_CURRENCY_CONVERTER_DEMO || "#",
       github: `${process.env.NEXT_PUBLIC_GITHUB}/conversor-de-moneda/`,
     },
   },
@@ -168,7 +179,7 @@ const categories = [
 
 export default function Portfolio() {
   const { language } = useLanguage();
-  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 });
+  const es = language === "es";
   const [activeCategory, setActiveCategory] = useState("all");
 
   const filteredProjects =
@@ -177,147 +188,123 @@ export default function Portfolio() {
       : projects.filter((project) => project.category === activeCategory);
 
   return (
-    <div
-      ref={ref}
-      className="py-20 bg-muted/30 relative overflow-hidden"
-    >
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-            {language === "es" ? "Portafolio" : "Portfolio"}
+    <div className="container py-16 lg:py-24">
+      <div className="grid gap-y-4 pb-10 md:grid-cols-12 md:gap-x-6">
+        <div className="md:col-span-10 md:col-start-3">
+          <h2 className="text-[2.75rem] font-bold leading-[1.05]">
+            {es ? "Portafolio" : "Portfolio"}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {language === "es"
+          <p className="mt-4 max-w-[65ch] text-xl leading-normal">
+            {es
               ? "Proyectos recientes enfocados en resultados y rendimiento."
               : "Recent projects focused on results and performance."}
           </p>
-        </motion.div>
-
-        {/* Category Filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-4 mb-12"
-        >
-          {categories.map((category) => (
-            <Button
-              key={category.id}
-              variant={activeCategory === category.id ? "default" : "outline"}
-              onClick={() => setActiveCategory(category.id)}
-              className="rounded-full px-6 py-2 transition-all duration-300"
-            >
-              <Filter className="h-4 w-4 mr-2" />
-              {language === "es" ? category.label.es : category.label.en}
-            </Button>
-          ))}
-        </motion.div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProjects.map((project, index) => (
-            <motion.div
-              key={project.id}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              layout
-            >
-              <GlassCard className="overflow-hidden group hover:scale-105 transition-all duration-300">
-                <div className="relative overflow-hidden border-b border-border/50">
-                  <Image
-                    src={
-                      typeof project.image === "string"
-                        ? project.image
-                        : (project.image as { [key: string]: string })?.[
-                            language
-                          ] || "/placeholder.svg"
-                    }
-                    alt={project.title}
-                    width={400}
-                    height={192}
-                    className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    {project.links.demo !== "#" && (
-                      <a
-                        href={project.links.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 bg-black/80 rounded-full hover:bg-black transition-all duration-300 shadow-sm border border-white/20"
-                        aria-label="View Demo"
-                      >
-                        <ExternalLink className="h-4 w-4 text-white" />
-                      </a>
-                    )}
-                    {project.links.github !== "#" && (
-                      <a
-                        href={project.links.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 bg-black/80 rounded-full hover:bg-black transition-all duration-300 shadow-sm border border-white/20"
-                        aria-label="View Code"
-                      >
-                        <Github className="h-4 w-4 text-white" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                <div className="p-6">
-                  <h3 className="text-xl font-semibold mb-3">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground mb-4 leading-relaxed">
-                    {language === "es"
-                      ? project.description.es
-                      : project.description.en}
-                  </p>
-
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </GlassCard>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-16"
-        >
-          <p className="text-lg text-muted-foreground mb-8">
-            {language === "es"
-              ? "¿Interesado en trabajar juntos? Hablemos sobre tu próximo proyecto."
-              : "Interested in working together? Let's discuss your next project."}
-          </p>
-          <Button
-            size="lg"
-            onClick={() => {
-              const element = document.getElementById("contact");
-              if (element) element.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="px-8 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105"
+          <div
+            className="mt-6 flex flex-wrap gap-x-6"
+            role="group"
+            aria-label={es ? "Filtrar por categoría" : "Filter by category"}
           >
-            {language === "es" ? "Iniciar Conversación" : "Start Conversation"}
-          </Button>
-        </motion.div>
+            {categories.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => setActiveCategory(category.id)}
+                aria-pressed={activeCategory === category.id}
+                className="border-b-2 border-transparent py-2 text-muted-foreground hover:text-foreground aria-pressed:border-primary aria-pressed:text-foreground"
+              >
+                {category.label[language]}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <ul>
+        {filteredProjects.map((project) => {
+          const entry = `E-${String(project.id).padStart(2, "0")}`;
+          const { demo, github } = project.links;
+          return (
+            <li key={project.id} className="grid md:grid-cols-12 md:gap-x-6">
+              <div className="border-t border-border pt-6 font-mono text-sm text-muted-foreground md:col-span-2 md:border-r md:border-r-primary md:pb-10 md:pr-4">
+                <p>{entry}</p>
+                {project.date && <p>{project.date}</p>}
+              </div>
+              <article className="border-border pb-10 pt-4 md:col-span-10 md:border-t md:pt-6">
+                <h3 className="text-[1.75rem] font-bold leading-[1.15]">{project.title}</h3>
+                <div className="mt-4 grid items-start gap-6 lg:grid-cols-2">
+                  <figure>
+                    <Image
+                      src={typeof project.image === "string" ? project.image : project.image[language]}
+                      alt={project.title}
+                      width={640}
+                      height={360}
+                      sizes="(min-width: 1400px) 552px, (min-width: 1024px) 40vw, (min-width: 768px) 80vw, 100vw"
+                      className="aspect-video h-auto w-full border border-border object-cover object-top"
+                    />
+                    <figcaption className="mt-2 font-mono text-sm text-muted-foreground">
+                      Fig. {entry}
+                    </figcaption>
+                  </figure>
+                  <div>
+                    <dl className="max-w-[65ch] space-y-4 leading-relaxed">
+                      <div>
+                        <dt className="font-bold">{es ? "Método" : "Method"}</dt>
+                        <dd>{project.technologies.join(", ")}</dd>
+                      </div>
+                      <div>
+                        <dt className="font-bold">{es ? "Notas" : "Notes"}</dt>
+                        <dd>{project.description[language]}</dd>
+                      </div>
+                      {project.result && (
+                        <div>
+                          <dt className="font-bold">{es ? "Resultado" : "Result"}</dt>
+                          <dd>{project.result[language]}</dd>
+                        </div>
+                      )}
+                    </dl>
+                    {(demo !== "#" || github !== "#") && (
+                      <p className="mt-4 flex gap-x-6">
+                        {demo !== "#" && (
+                          <a
+                            href={demo}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={LINK}
+                            aria-label={es ? `Ver demo de ${project.title}` : `View ${project.title} demo`}
+                          >
+                            Demo
+                          </a>
+                        )}
+                        {github !== "#" && (
+                          <a
+                            href={github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={LINK}
+                            aria-label={es ? `Ver código de ${project.title}` : `View ${project.title} code`}
+                          >
+                            {es ? "Código" : "Code"}
+                          </a>
+                        )}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div className="grid border-t border-border pt-6 md:grid-cols-12 md:gap-x-6">
+        <p className="max-w-[65ch] text-xl leading-normal md:col-span-10 md:col-start-3">
+          {es
+            ? "¿Interesado en trabajar juntos? Hablemos sobre tu próximo proyecto."
+            : "Interested in working together? Let's discuss your next project."}{" "}
+          <a href="#contact" className={LINK}>
+            {es ? "Iniciar Conversación" : "Start Conversation"}
+          </a>
+        </p>
       </div>
     </div>
   );

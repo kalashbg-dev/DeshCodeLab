@@ -7,8 +7,7 @@ import { Button } from '@/components/ui/button';
 import Bench, { ROLES } from '@/components/iso/bench';
 import { BENCH_VIEW } from '@/components/iso/bench-view';
 import { CONTACT_EMAIL } from '@/lib/utils';
-
-const LINK = 'underline underline-offset-4 py-1 hover:decoration-primary hover:decoration-2';
+import { LINK } from '@/components/ui/link-class';
 
 export default function Hero({ bench }: { bench: ReactNode }) {
   const { language } = useLanguage();
