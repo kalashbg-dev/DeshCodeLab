@@ -157,7 +157,7 @@ export default function RootLayout({
         <meta name="msapplication-TileColor" content="#3366cc" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
       </head>
-      <body
+      <body suppressHydrationWarning
         className="min-h-screen flex flex-col antialiased bg-background text-foreground"
       >
         <ThemeProvider
