@@ -10,6 +10,7 @@ import GlassCard from "@/components/ui/glass-card"
 
 const services = [
   {
+    id: "service-seo",
     icon: Globe,
     title: { en: "WordPress & SEO", es: "WordPress y SEO" },
     description: {
@@ -19,6 +20,7 @@ const services = [
     features: ["WordPress", "SEO", "WPO", "Speed Optimization"],
   },
   {
+    id: "service-data",
     icon: BarChart3,
     title: { en: "Dashboards & Data", es: "Dashboards y Datos" },
     description: {
@@ -28,6 +30,7 @@ const services = [
     features: ["Python", "Power BI", "Data Analysis", "SQL"],
   },
   {
+    id: "service-web",
     icon: Code,
     title: { en: "Web Development", es: "Desarrollo Web" },
     description: {
@@ -74,6 +77,7 @@ export default function Services() {
           {services.map((service, index) => (
             <motion.div
               key={index}
+              id={service.id}
               initial={{ opacity: 0, y: 50 }}
               animate={isVisible ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.1 }}

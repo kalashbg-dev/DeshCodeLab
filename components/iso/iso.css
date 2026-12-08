@@ -1,0 +1,26 @@
+/* Adapted from the anatomy iso-figure kit, mapped to the DESIGN.md tokens. MIT, Copyright (c) 2026 Ryan. See ./LICENSE. */
+.iso-svg { display: block; width: 100%; height: auto; }
+.iso-svg path { vector-effect: non-scaling-stroke; }
+.iso-fill, .iso-shade { fill: hsl(var(--muted)); }
+.iso-top { fill: hsl(var(--card)); }
+.iso-line { fill: none; stroke: hsl(var(--foreground)); stroke-width: 1px; stroke-linecap: round; stroke-linejoin: round; }
+.iso-crease { stroke-opacity: 0.4; }
+
+[data-station] { cursor: pointer; }
+[data-station], [data-station] path { transition: transform 220ms ease-out, fill 220ms ease-out, stroke 220ms ease-out; }
+[data-selected='data'] [data-station='data'],
+[data-selected='web'] [data-station='web'],
+[data-selected='seo'] [data-station='seo'] { transform: translateY(-8px); }
+[data-selected='data'] [data-station='data'] .iso-top,
+[data-selected='web'] [data-station='web'] .iso-top,
+[data-selected='seo'] [data-station='seo'] .iso-top { fill: hsl(var(--primary)); }
+[data-selected='data'] [data-station='data'] .iso-shade,
+[data-selected='web'] [data-station='web'] .iso-shade,
+[data-selected='seo'] [data-station='seo'] .iso-shade { fill: hsl(var(--accent)); }
+[data-selected='data'] [data-station='data'] .iso-line,
+[data-selected='web'] [data-station='web'] .iso-line,
+[data-selected='seo'] [data-station='seo'] .iso-line { stroke: hsl(var(--primary)); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-station], [data-station] path { transition: none; }
+}

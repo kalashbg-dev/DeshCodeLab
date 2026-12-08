@@ -3,6 +3,7 @@
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 import { Moon, Sun } from "lucide-react"
+import { useLanguage } from "@/context/language-context"
 
 interface ThemeToggleProps {
   className?: string;
@@ -10,6 +11,7 @@ interface ThemeToggleProps {
 
 export function ThemeToggle({ className = '' }: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme()
+  const { language } = useLanguage()
   const [mounted, setMounted] = useState(false)
 
   // Avoid hydration mismatch
@@ -33,8 +35,8 @@ export function ThemeToggle({ className = '' }: ThemeToggleProps) {
   return (
     <button
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className={`inline-flex items-center justify-center hover:text-primary transition-colors p-1 ${className}`}
-      aria-label="Toggle theme"
+      className={`inline-flex items-center justify-center hover:text-primary transition-colors h-10 w-10 ${className}`}
+      aria-label={language === "es" ? "Cambiar tema" : "Toggle theme"}
     >
       {resolvedTheme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
     </button>

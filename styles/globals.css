@@ -522,3 +522,10 @@ html {
   text-shadow: 2px 2px 0px hsla(var(--accent), 0.3);
   transform: translateX(2px);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+}

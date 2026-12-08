@@ -1,244 +1,120 @@
 'use client';
 
-import { useEffect, useState, useCallback, useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
-import { useLanguage } from '@/context/language-context';
+import type { ReactNode } from 'react';
 import Image from 'next/image';
-import TypingAnimation from '@/components/ui/typing-animation';
+import { useLanguage } from '@/context/language-context';
 import { Button } from '@/components/ui/button';
+import Bench, { ROLES } from '@/components/iso/bench';
+import { BENCH_VIEW } from '@/components/iso/bench-view';
 import { CONTACT_EMAIL } from '@/lib/utils';
 
-const SOCIAL_LINKS = [
-  {
-    name: 'GitHub',
-    icon: Github,
-    href: process.env.NEXT_PUBLIC_GITHUB || '#',
-    ariaLabel: 'Visitar perfil de GitHub',
-  },
-  {
-    name: 'LinkedIn',
-    icon: Linkedin,
-    href: process.env.NEXT_PUBLIC_LINKEDIN || '#',
-    ariaLabel: 'Visitar perfil de LinkedIn',
-  },
-  {
-    name: 'Email',
-    icon: Mail,
-    href: `mailto:${CONTACT_EMAIL}`,
-    ariaLabel: 'Enviar email',
-  },
-];
+const LINK = 'underline underline-offset-4 py-1 hover:decoration-primary hover:decoration-2';
 
-export default function Hero() {
+export default function Hero({ bench }: { bench: ReactNode }) {
   const { language } = useLanguage();
-  const [mounted, setMounted] = useState(false);
-  const [showCvTooltip, setShowCvTooltip] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const heroContent = useMemo(() => ({
-    greeting: language === 'es' ? '¡Hola! Soy' : 'Hello! I\'m',
-    description: language === 'es'
-      ? 'Desarrollo web y análisis de datos enfocados en el rendimiento y la conversión.'
-      : 'Web development and data analysis focused on performance and conversion.',
-    ctaPrimary: language === 'es' ? 'Contactar por WhatsApp' : 'Contact via WhatsApp',
-    ctaSecondary: language === 'es' ? 'Enviar Email' : 'Send Email',
-    scrollText: language === 'es' ? 'Desplazar' : 'Scroll',
-    typingTexts: language === 'es' 
-      ? ['Analista de Datos', 'Desarrollador Web', 'Optimización SEO']
-      : ['Data Analyst', 'Web Developer', 'SEO Optimization'],
-    cvUrl: language === 'es' ? '/assets/ES_CV_Kalashnikov_Bello_FS.pdf' : '/assets/EN_CV_Kalashnikov_Bello_FS.pdf',
-  }), [language]);
-
-  const scrollToSection = useCallback((sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  }, []);
-
-  if (!mounted) return null;
+  const es = language === 'es';
+  const whatsappMessage = es ? '¡Hola! Me gustaría más información.' : 'Hello! I would like more information.';
+  const cvUrl = es ? '/assets/ES_CV_Kalashnikov_Bello_FS.pdf' : '/assets/EN_CV_Kalashnikov_Bello_FS.pdf';
 
   return (
-    <section 
-      id="hero"
-      className="relative min-h-[100dvh] md:min-h-0 md:h-auto md:py-20 flex items-center justify-center overflow-hidden"
-      role="banner"
-      aria-label="Sección principal"
-    >
-      <div className="container mx-auto px-4 relative z-10 py-10 md:py-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="space-y-6 md:space-y-8"
-            >
-              <div className="space-y-4">
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.2 }}
-                  className="text-primary font-medium text-lg"
-                >
-                  {heroContent.greeting}
-                </motion.div>
+    <section id="hero" className="pb-16 pt-24 lg:pb-24 lg:pt-24" aria-labelledby="hero-title">
+      <div className="container grid gap-y-10 md:grid-cols-12 md:gap-x-6">
+        <div className="md:col-span-10 md:col-start-3 md:row-start-1 lg:col-span-7 lg:col-start-3 lg:self-end">
+          <p className="mb-4 text-xl leading-normal">{es ? '¡Hola! Soy' : "Hello! I'm"}</p>
+          <h1 id="hero-title" className="text-[clamp(3.5rem,9vw,8rem)] font-bold leading-[0.95] tracking-[-0.03em]">
+            Kalashnikov
+            <br />
+            Bello
+          </h1>
+        </div>
 
-                <h1 className="text-5xl md:text-7xl font-bold bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
-                  Kalashnikov
-                  <br />
-                  <span className="text-primary">Bello</span>
-                </h1>
+        <ul
+          className="space-y-2 text-sm text-muted-foreground md:col-span-2 md:col-start-1 md:row-span-4 md:row-start-1 md:border-r md:border-primary md:pr-4 lg:row-span-2 lg:row-start-1"
+          aria-label={es ? 'Especialidades' : 'Roles'}
+        >
+          {ROLES.map((role) => (
+            <li key={role.en}>{role[language]}</li>
+          ))}
+        </ul>
 
-                <div className="text-2xl md:text-3xl text-muted-foreground min-h-[2.5rem] flex items-center">
-                  <TypingAnimation texts={heroContent.typingTexts} />
-                </div>
-              </div>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                className="text-xl text-muted-foreground max-w-lg"
+        <div className="md:col-span-10 md:col-start-3 md:row-start-2 lg:col-span-4 lg:col-start-3">
+          <p className="max-w-[65ch] text-xl leading-normal">
+            {es
+              ? 'Desarrollo web y análisis de datos enfocados en el rendimiento y la conversión.'
+              : 'Web development and data analysis focused on performance and conversion.'}
+          </p>
+          <Button
+            size="lg"
+            className="mt-6"
+            onClick={() => {
+              const url = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`;
+              window.open(url, '_blank');
+            }}
+          >
+            {es ? 'Contactar por WhatsApp' : 'Contact via WhatsApp'}
+          </Button>
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2" aria-label={es ? 'Enlaces' : 'Links'}>
+            <li>
+              <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
+                {es ? 'Enviar Email' : 'Send Email'}
+              </a>
+            </li>
+            <li>
+              <a href={cvUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+                CV (PDF)
+              </a>
+            </li>
+            <li>
+              <a
+                href={process.env.NEXT_PUBLIC_GITHUB || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+                aria-label={es ? 'Visitar perfil de GitHub' : 'Visit GitHub profile'}
               >
-                {heroContent.description}
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-                className="flex flex-wrap gap-4"
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href={process.env.NEXT_PUBLIC_LINKEDIN || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+                aria-label={es ? 'Visitar perfil de LinkedIn' : 'Visit LinkedIn profile'}
               >
-                <Button
-                  size="lg"
-                  onClick={() => {
-                    const url = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP}?text=${encodeURIComponent(language === 'es' ? '¡Hola! Me gustaría más información.' : 'Hello! I would like more information.')}`;
-                    window.open(url, "_blank");
-                  }}
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105 focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                  aria-label={heroContent.ctaPrimary}
-                >
-                  {heroContent.ctaPrimary}
-                </Button>
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
 
-                <Button
-                  variant="outline"
-                  size="lg"
-                  onClick={() => {
-                     window.location.href = `mailto:${CONTACT_EMAIL}`;
-                  }}
-                  className="px-8 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105 focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                  aria-label={heroContent.ctaSecondary}
-                >
-                  {heroContent.ctaSecondary}
-                </Button>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.8 }}
-                className="flex gap-4"
-                role="group"
-                aria-label="Enlaces sociales"
-              >
-                {SOCIAL_LINKS.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-3 bg-muted hover:bg-primary hover:text-primary-foreground rounded-full transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                    aria-label={social.ariaLabel}
-                  >
-                    <social.icon className="h-5 w-5" aria-hidden="true" />
-                  </a>
-                ))}
-              </motion.div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative"
-            >
-              <div className="relative w-72 h-96 md:w-80 md:h-[450px] mx-auto">
-                <div className="w-full h-full rounded-xl overflow-hidden border-4 border-white/20 shadow-xl transform hover:scale-105 transition-transform duration-500 hover:shadow-2xl hover:border-white/30 max-w-xs mx-auto">
-                  <Image
-                    src="/profile.webp"
-                    alt="Kalashnikov Bello - Desarrollador FullStack y Analista de Datos"
-                    fill
-                    style={{ objectFit: 'cover', objectPosition: 'center top' }}
-                    priority
-                    loading="eager"
-                    sizes="(max-width: 768px) 288px, 320px"
-                  />
-                  <div className="absolute inset-0 border-4 border-transparent bg-clip-padding p-[1px] pointer-events-none" />
-                </div>
-              </div>
-
-              <motion.div
-                className="absolute -top-4 -right-4 z-50"
-                animate={{ y: [-10, 10, -10] }}
-                transition={{ duration: 3, repeat: Number.POSITIVE_INFINITY }}
-                onMouseEnter={() => setShowCvTooltip(true)}
-                onMouseLeave={() => setShowCvTooltip(false)}
-              >
-                  {showCvTooltip && (
-                    <div
-                      className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 px-3 py-1.5 bg-popover text-popover-foreground text-sm font-medium rounded-md shadow-lg whitespace-nowrap pointer-events-none border border-border/50 backdrop-blur-sm"
-                    >
-                      {language === 'es' ? 'Ver CV' : 'View CV'}
-                      <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 bg-popover rotate-45 border-b border-r border-border/50" />
-                    </div>
-                  )}
-
-                <a
-                  href={heroContent.cvUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block"
-                  aria-label="Descargar CV"
-                >
-                    <motion.div
-                        className="bg-primary text-primary-foreground p-3 rounded-full shadow-lg hover:bg-primary/90 transition-colors duration-300 active:bg-primary/80 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                        role="button"
-                        tabIndex={0}
-                    >
-                        <span className="font-bold">CV</span>
-                    </motion.div>
-                </a>
-              </motion.div>
-            </motion.div>
+        <figure className="w-60 md:col-start-3 md:col-span-10 md:row-start-3 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:self-end lg:justify-self-end">
+          <div className="border border-border bg-card p-2">
+            <Image
+              src="/profile.webp"
+              alt={
+                es
+                  ? 'Kalashnikov Bello - Desarrollador FullStack y Analista de Datos'
+                  : 'Kalashnikov Bello - FullStack Developer and Data Analyst'
+              }
+              width={222}
+              height={278}
+              priority
+              className="aspect-[4/5] h-auto w-full object-cover object-top"
+            />
           </div>
+          <figcaption className="mt-2 text-sm text-muted-foreground">
+            <span className="font-mono">{es ? 'Lámina 1' : 'Plate 1'}</span>
+            <br />
+            Kalashnikov Bello, Barahona, DR
+          </figcaption>
+        </figure>
+
+        <div className="md:col-span-10 md:col-start-3 md:row-start-4 lg:col-span-6 lg:col-start-7 lg:row-start-2">
+          <Bench art={bench} {...BENCH_VIEW} />
         </div>
       </div>
-
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1 }}
-        onClick={() => scrollToSection('about')}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-lg p-2"
-        aria-label={`${heroContent.scrollText} a la siguiente sección`}
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-          className="flex flex-col items-center gap-2"
-        >
-          <span className="text-sm">{heroContent.scrollText}</span>
-          <ArrowDown className="h-5 w-5" aria-hidden="true" />
-        </motion.div>
-      </motion.button>
     </section>
   );
 }
