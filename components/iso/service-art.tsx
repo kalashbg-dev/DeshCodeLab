@@ -74,6 +74,7 @@ const seo = figure(
           {face(10, 11, z + 14, [rect(4, 3, 8, 8, z === 6 ? 'sage' : 'coral'), bar(17, 3.5, 46, 2.8), bar(17, 8.5, 72, 2)])}
         </g>
       ))}
+      <g className="fig-move">
       {box('larimar', [6, 6, 46, 108, 12, 24])}
       {face(6, 18, 70, (
         <>
@@ -91,11 +92,14 @@ const seo = figure(
           <circle className="fig-lens" cx={99} cy={16} r={13} strokeWidth={5} />
         </g>
       ))}
+      </g>
+      <g className="fig-move fig-late">
       {[8, 12].map((y) =>
         <g key={y}>
           {face(128, y, 88, <path className={y === 8 ? 'fig-coral fig-deep' : 'fig-coral fig-edge'} d="M15 0L32 24H22V82H8V24H-2Z" />)}
         </g>
       )}
+      </g>
     </>
   )
 );
@@ -127,6 +131,7 @@ const data = figure(
           {dot(127, 79, 2.6, 'coral')}
         </>
       ))}
+      <g className="fig-move">
       {(['larimar', 'coral', 'amber'] as const).map((tone, i) => (
         <g key={tone}>
           {box(tone, [9 + i * 42, 6, 76, 38, 4, 24])}
@@ -136,6 +141,7 @@ const data = figure(
           ])}
         </g>
       ))}
+      </g>
     </>
   )
 );
@@ -162,8 +168,11 @@ const web = figure(
           <rect className="fig-hole" x={8} y={89} width={36} height={12} />
         </>
       ))}
+      <g className="fig-move">
       {box('coral', [8, 22, 0, 36, 5, 12])}
       {face(8, 27, 12, rect(8, 4.5, 20, 3.5, 'paper', 1.5))}
+      </g>
+      <g className="fig-move fig-late">
       {box('sage', [4, 18, 44, 52, 5, 40])}
       {face(4, 23, 84, (
         <>
@@ -172,6 +181,7 @@ const web = figure(
           <path className="fig-sage" d="M3 37L18 17L28 30L34 24L49 37Z" />
         </>
       ))}
+      </g>
       {box('slate', [118, 30, -8, 56, 5, 58])}
       {face(118, 35, 50, (
         <>
@@ -216,6 +226,7 @@ const assistance = figure(
         </>
       ))}
       {drum('slate', 132, 24, 45, 9, 2)}
+      <g className="fig-move">
       {face(112, 24, 88, (
         <>
           <path className="fig-s-slate" fill="none" strokeWidth={3} d="M20 18V41" />
@@ -226,6 +237,7 @@ const assistance = figure(
           {dot(19, 42, 2.8, 'slate')}
         </>
       ))}
+      </g>
       {box('paper', [36, 42, 45, 62, 20, 3])}
       {top(36, 42, 48, (
         <>
@@ -237,12 +249,14 @@ const assistance = figure(
       {face(125, 53, 62, <path className="fig-s-larimar" fill="none" strokeWidth={3} d="M12 3Q22 3 20 9T11 13" />)}
       {drum('larimar', 130, 53, 45, 7, 16)}
       {top(130, 53, 61, <circle className="fig-slate" r={5} />)}
+      <g className="fig-move fig-late">
       {face(-4, 34, 130, (
         <>
           <path className="fig-larimar fig-edge" d="M4 0H40Q44 0 44 4V24Q44 28 40 28H24L32 38L12 28H4Q0 28 0 24V4Q0 0 4 0Z" />
           {[11, 22, 33].map((u) => dot(u, 14, 3.6, 'paper'))}
         </>
       ))}
+      </g>
     </>
   )
 );

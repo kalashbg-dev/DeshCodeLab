@@ -55,3 +55,28 @@
 .iso-art .fig-s-coral { stroke: hsl(var(--fig-coral)); }
 .iso-art .fig-glass { stroke: hsl(var(--foreground)); stroke-linecap: round; }
 .iso-art .fig-lens { stroke: hsl(var(--foreground)); fill: hsl(var(--fig-larimar) / 0.25); }
+
+/* At rest Figs. 2-5 are line drawings like Fig. 1; hover, focus or tap brings colour and motion. */
+.iso-art :is(path, rect, circle, polyline) { transition: fill 220ms ease-out, stroke 220ms ease-out; }
+.iso-art .fig-move { transition: transform 220ms ease-out; }
+.iso-art .fig-late { transition-delay: 60ms; }
+.iso-card:is(:hover, :focus-within) .fig-move { transform: translateY(-8px); }
+.iso-card:not(:hover, :focus-within) .iso-art {
+  --fig-larimar: var(--muted);
+  --fig-coral: var(--muted);
+  --fig-amber: var(--card);
+  --fig-sage: var(--muted);
+  --fig-slate: var(--card);
+}
+.iso-card:not(:hover, :focus-within) .iso-art :is(.fig-larimar, .fig-coral, .fig-amber, .fig-sage, .fig-slate, .fig-paper):not(text) {
+  stroke: hsl(var(--foreground));
+  stroke-width: 0.6px;
+}
+.iso-card:not(:hover, :focus-within) .iso-art text.fig-slate { fill: hsl(var(--foreground)); }
+.iso-card:not(:hover, :focus-within) .iso-art :is(.fig-s-slate, .fig-s-larimar, .fig-s-amber, .fig-s-coral) { stroke: hsl(var(--foreground)); }
+.iso-card:not(:hover, :focus-within) .iso-art :is(circle.fig-s-amber, circle.fig-s-coral) { stroke: hsl(var(--muted-foreground)); }
+.iso-card:not(:hover, :focus-within) .iso-art circle.fig-s-larimar { stroke: hsl(var(--border)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .iso-art :is(path, rect, circle, polyline, .fig-move) { transition: none; }
+}
