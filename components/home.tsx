@@ -30,7 +30,15 @@ const ErrorFallback = ({ error }: { error: Error }) => (
   </div>
 );
 
-export default function Home({ bench, figures }: { bench: ReactNode; figures: Record<ServiceId, ReactNode> }) {
+export default function Home({
+  bench,
+  figures,
+  revised,
+}: {
+  bench: ReactNode;
+  figures: Record<ServiceId, ReactNode>;
+  revised: string;
+}) {
   const [error] = useState<Error | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -71,7 +79,7 @@ export default function Home({ bench, figures }: { bench: ReactNode; figures: Re
           <Contact />
         </section>
 
-        <Footer />
+        <Footer revised={revised} />
       </div>
     </div>
   );

@@ -1,299 +1,183 @@
-"use client"
+'use client';
 
-import React, { useEffect, useState } from "react"
-import { motion } from "framer-motion"
-import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react"
-import { useLanguage } from "@/context/language-context"
-import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
-import GlassCard from "@/components/ui/glass-card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { useToast } from "@/hooks/use-toast"
-import { submitContactForm } from "@/app/actions/contact"
-import { CONTACT_EMAIL } from "@/lib/utils"
+import React, { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '@/context/language-context';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { LINK } from '@/components/ui/link-class';
+import { useToast } from '@/hooks/use-toast';
+import { submitContactForm } from '@/app/actions/contact';
+import { CONTACT_EMAIL } from '@/lib/utils';
+
+type FormError = { path: string; message: string };
+
+const EMPTY = { name: '', email: '', subject: '', message: '' };
+type Field = keyof typeof EMPTY;
+
+// The server action answers in English; each field has a single rule, so its path picks the translation.
+const fields: Record<Field, { label: { en: string; es: string }; placeholder: { en: string; es: string }; error: { en: string; es: string } }> = {
+  name: {
+    label: { en: 'Name', es: 'Nombre' },
+    placeholder: { en: 'Your name', es: 'Tu nombre' },
+    error: { en: 'Name is required', es: 'El nombre es obligatorio' },
+  },
+  email: {
+    label: { en: 'Email', es: 'Email' },
+    placeholder: { en: 'your@email.com', es: 'tu@email.com' },
+    error: { en: 'Invalid email address', es: 'La dirección de email no es válida' },
+  },
+  subject: {
+    label: { en: 'Subject', es: 'Asunto' },
+    placeholder: { en: 'How can I help you?', es: '¿En qué puedo ayudarte?' },
+    error: { en: 'Subject is required', es: 'El asunto es obligatorio' },
+  },
+  message: {
+    label: { en: 'Message', es: 'Mensaje' },
+    placeholder: { en: 'Tell me about your project...', es: 'Cuéntame sobre tu proyecto...' },
+    error: { en: 'Message is required', es: 'El mensaje es obligatorio' },
+  },
+};
 
 export default function Contact() {
-  const { language } = useLanguage()
-  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 })
-  const { toast } = useToast()
+  const { language } = useLanguage();
+  const es = language === 'es';
+  const { toast } = useToast();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [formData, setFormData] = useState(EMPTY);
+  const [errors, setErrors] = useState<FormError[]>([]);
+  const [pending, setPending] = useState(false);
 
-  // Form state
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
-  type FormError = { path: string; message: string }
-  const [state, setState] = useState<{ success: boolean; message: string; errors: FormError[] }>({ success: false, message: '', errors: [] })
-  const [pending, setPending] = useState(false)
-
-  // Handle form input changes
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value })
-  }
-
-  // Handle form submission
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setPending(true)
-    setState({ success: false, message: '', errors: [] })
-    
-    // Store the form element reference before the async operation
-    const form = e.currentTarget
-    const formData = new FormData(form)
-    
-    try {
-      // Use the stored form data
-      const result = await submitContactForm(state, formData)
-      if (!result.success) {
-        const message = language === 'es' ? 'Error al enviar el mensaje' : 'Error sending message'
-        setState({ success: false, message, errors: result.errors || [] })
-        return
-      }
-      setState({ success: true, message: language === 'es' ? '¡Mensaje enviado!' : 'Message sent!', errors: [] })
-      // Reset the form using the stored reference
-      form.reset()
-    } catch (error: unknown) {
-      if (error && typeof error === 'object' && 'message' in error) {
-        const err = error as { message: string; errors?: FormError[] }
-        setState({ success: false, message: err.message, errors: err.errors || [] })
-      } else {
-        setState({ success: false, message: language === 'es' ? 'Error al enviar el mensaje' : 'Error sending message', errors: [] })
-      }
-    } finally {
-      setPending(false)
-    }
-  }
-
-  // Helper function to get error message for a field
-  const getFieldError = (fieldName: string) => {
-    if (!state.errors) return null
-    const error = state.errors.find((err) => err.path === fieldName)
-    return error ? error.message : null
-  }
-
-  const contactInfo = [
-    {
-      icon: Mail,
-      label: "Email",
-      value: CONTACT_EMAIL,
-      href: `mailto:${CONTACT_EMAIL}`,
-    },
-    {
-      icon: Phone,
-      label: language === "es" ? "Teléfono" : "Phone",
-      value: process.env.NEXT_PUBLIC_PHONE,
-      href: `tel:${process.env.NEXT_PUBLIC_PHONE?.replace(/\s/g, "") }`,
-    },
-    {
-      icon: MapPin,
-      label: language === "es" ? "Ubicación" : "Location",
-      value: "Barahona, DR",
-      href: "#",
-    },
-  ]
-
+  // Focusing the first invalid field makes screen readers read its error.
   useEffect(() => {
-    if (state.message) {
-      toast({
-        title: state.success ? (language === "es" ? "¡Mensaje enviado!" : "Message sent!") : (language === "es" ? "Error" : "Error"),
-        description: state.message,
-        variant: state.success ? "default" : "destructive",
-      })
+    if (errors.length) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [errors]);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const fail = (description: string, fieldErrors: FormError[] = []) => {
+    setErrors(fieldErrors);
+    toast({ title: 'Error', description, variant: 'destructive' });
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setPending(true);
+    setErrors([]);
+    const data = new FormData(e.currentTarget);
+    const genericError = es ? 'Error al enviar el mensaje' : 'Error sending message';
+
+    try {
+      const result = await submitContactForm({ message: '' }, data);
+      if (!result.success) {
+        fail(genericError, result.errors);
+        return;
+      }
+      setFormData(EMPTY);
+      toast({ title: es ? '¡Mensaje enviado!' : 'Message sent!' });
+    } catch {
+      fail(genericError);
+    } finally {
+      setPending(false);
     }
-  }, [state, toast, language])
+  };
+
+  const field = (name: Field, props: { type?: string; autoComplete: string }) => {
+    const invalid = errors.some((error) => error.path === name);
+    const shared = {
+      id: name,
+      name,
+      value: formData[name],
+      onChange: handleChange,
+      placeholder: fields[name].placeholder[language],
+      autoComplete: props.autoComplete,
+      'aria-required': true,
+      'aria-invalid': invalid,
+      'aria-describedby': invalid ? `${name}-error` : undefined,
+      className: invalid ? 'border-destructive' : undefined,
+    };
+    return (
+      <div>
+        <Label htmlFor={name} className="mb-2 block">
+          {fields[name].label[language]} *
+        </Label>
+        {name === 'message' ? <Textarea rows={5} {...shared} /> : <Input type={props.type} {...shared} />}
+        {invalid && (
+          <p id={`${name}-error`} className="mt-1 text-sm text-destructive">
+            {fields[name].error[language]}
+          </p>
+        )}
+      </div>
+    );
+  };
+
+  const phone = process.env.NEXT_PUBLIC_PHONE;
 
   return (
-    <div ref={ref} className="py-20 bg-muted/30 relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-            {language === "es" ? "Contacto" : "Contact Me"}
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {language === "es"
-              ? "Escríbeme por correo o WhatsApp para iniciar tu proyecto."
-              : "Email or WhatsApp me to start your project."}
-          </p>
-        </motion.div>
+    <div className="container grid gap-y-4 py-16 md:grid-cols-12 md:gap-x-6 lg:py-24">
+      <div className="md:col-span-10 md:col-start-3">
+        <h2 className="text-[2.75rem] font-bold leading-[1.05]">{es ? 'Contacto' : 'Contact Me'}</h2>
+        <p className="mt-4 max-w-[65ch] text-xl leading-normal">
+          {es ? 'Escríbeme por correo o WhatsApp para iniciar tu proyecto.' : 'Email or WhatsApp me to start your project.'}
+        </p>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-8"
-          >
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">
-                {language === "es" ? "Información de Contacto" : "Contact Information"}
-              </h3>
-              <div className="space-y-4">
-                {contactInfo.map((info, index) => (
-                  <motion.a
-                    key={index}
-                    href={info.href}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isVisible ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-                    className="flex items-center p-4 bg-card rounded-lg border border-border hover:border-primary transition-all duration-300 group"
-                  >
-                    <div className="p-3 bg-primary/10 rounded-lg mr-4 group-hover:bg-primary/20 transition-colors">
-                      <info.icon className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="text-sm text-muted-foreground">{info.label}</p>
-                      <p className="font-medium">{info.value}</p>
-                    </div>
-                  </motion.a>
-                ))}
+        <div className="mt-10 grid gap-10 lg:grid-cols-2">
+          <div className="border-t border-border pt-6">
+            <h3 className="text-xl font-bold">{es ? 'Información de Contacto' : 'Contact Information'}</h3>
+            <dl className="mt-4 space-y-4">
+              <div>
+                <dt className="text-sm text-muted-foreground">Email</dt>
+                <dd className="break-all">
+                  <a href={`mailto:${CONTACT_EMAIL}`} className={LINK}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </dd>
               </div>
+              {phone && (
+                <div>
+                  <dt className="text-sm text-muted-foreground">{es ? 'Teléfono' : 'Phone'}</dt>
+                  <dd>
+                    <a href={`tel:${phone.replace(/\s/g, '')}`} className={LINK}>
+                      {phone}
+                    </a>
+                  </dd>
+                </div>
+              )}
+              <div>
+                <dt className="text-sm text-muted-foreground">{es ? 'Ubicación' : 'Location'}</dt>
+                <dd>Barahona, DR</dd>
+              </div>
+            </dl>
+
+            <h3 className="mt-10 text-xl font-bold">{es ? '¿Por qué trabajar conmigo?' : 'Why work with me?'}</h3>
+            <ul className="mt-4 divide-y divide-border border-y border-border">
+              {(es
+                ? ['Respuesta rápida en 24 horas', 'Comunicación clara y constante', 'Soluciones personalizadas', 'Soporte post-entrega']
+                : ['Quick response within 24 hours', 'Clear and constant communication', 'Customized solutions', 'Post-delivery support']
+              ).map((item) => (
+                <li key={item} className="py-2">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <form id="contact-form" ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-6 border-t border-border pt-6">
+            <div className="grid gap-6 md:grid-cols-2 md:gap-4">
+              {field('name', { type: 'text', autoComplete: 'name' })}
+              {field('email', { type: 'email', autoComplete: 'email' })}
             </div>
-
-            <GlassCard className="p-6">
-              <h4 className="text-lg font-semibold mb-4 text-primary">
-                {language === "es" ? "¿Por qué trabajar conmigo?" : "Why work with me?"}
-              </h4>
-              <ul className="space-y-3">
-                {[
-                  language === "es" ? "Respuesta rápida en 24 horas" : "Quick response within 24 hours",
-                  language === "es" ? "Comunicación clara y constante" : "Clear and constant communication",
-                  language === "es" ? "Soluciones personalizadas" : "Customized solutions",
-                  language === "es" ? "Soporte post-entrega" : "Post-delivery support",
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center text-sm">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-3 flex-shrink-0" />
-                    <span className="text-muted-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </GlassCard>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <GlassCard className="p-6">
-              <form 
-                id="contact-form"
-                onSubmit={handleSubmit}
-                className="space-y-6"
-              >
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-2">
-                      {language === "es" ? "Nombre" : "Name"} *
-                    </label>
-                    <Input
-                      id="name"
-                      name="name"
-                      placeholder={language === "es" ? "Tu nombre" : "Your name"}
-                      value={formData.name}
-                      onChange={handleChange}
-                      className={getFieldError('name') ? "border-red-500" : ""}
-                      aria-describedby="name-error"
-                    />
-                    {getFieldError('name') && (
-                      <p className="text-red-500 text-xs mt-1 flex items-center" id="name-error">
-                        <AlertCircle className="h-3 w-3 mr-1" />
-                        {getFieldError('name')}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">
-                      Email *
-                    </label>
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      placeholder={language === "es" ? "tu@email.com" : "your@email.com"}
-                      value={formData.email}
-                      onChange={handleChange}
-                      className={getFieldError('email') ? "border-red-500" : ""}
-                      aria-describedby="email-error"
-                    />
-                    {getFieldError('email') && (
-                      <p className="text-red-500 text-xs mt-1 flex items-center" id="email-error">
-                        <AlertCircle className="h-3 w-3 mr-1" />
-                        {getFieldError('email')}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                    {language === "es" ? "Asunto" : "Subject"} *
-                  </label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    placeholder={language === "es" ? "¿En qué puedo ayudarte?" : "How can I help you?"}
-                    value={formData.subject}
-                    onChange={handleChange}
-                    className={getFieldError('subject') ? "border-red-500" : ""}
-                    aria-describedby="subject-error"
-                  />
-                  {getFieldError('subject') && (
-                    <p className="text-red-500 text-xs mt-1 flex items-center" id="subject-error">
-                      <AlertCircle className="h-3 w-3 mr-1" />
-                      {getFieldError('subject')}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    {language === "es" ? "Mensaje" : "Message"} *
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    placeholder={language === "es" ? "Cuéntame sobre tu proyecto..." : "Tell me about your project..."}
-                    value={formData.message}
-                    onChange={handleChange}
-                    className={getFieldError('message') ? "border-red-500" : ""}
-                    aria-describedby="message-error"
-                  />
-                  {getFieldError('message') && (
-                    <p className="text-red-500 text-xs mt-1 flex items-center" id="message-error">
-                      <AlertCircle className="h-3 w-3 mr-1" />
-                      {getFieldError('message')}
-                    </p>
-                  )}
-                </div>
-
-                <Button
-                  type="submit"
-                  disabled={pending}
-                  className="w-full py-3 rounded-full font-medium transition-all duration-300 hover:scale-105 disabled:opacity-50"
-                >
-                  {pending ? (
-                    <div className="flex items-center">
-                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                      {language === "es" ? "Enviando..." : "Sending..."}
-                    </div>
-                  ) : (
-                    <div className="flex items-center">
-                      <Send className="h-4 w-4 mr-2" />
-                      {language === "es" ? "Enviar Mensaje" : "Send Message"}
-                    </div>
-                  )}
-                </Button>
-              </form>
-            </GlassCard>
-          </motion.div>
+            {field('subject', { type: 'text', autoComplete: 'off' })}
+            {field('message', { autoComplete: 'off' })}
+            <Button type="submit" size="lg" disabled={pending}>
+              {pending ? (es ? 'Enviando...' : 'Sending...') : es ? 'Enviar Mensaje' : 'Send Message'}
+            </Button>
+          </form>
         </div>
       </div>
     </div>
-  )
+  );
 }
