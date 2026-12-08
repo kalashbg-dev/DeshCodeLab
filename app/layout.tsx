@@ -26,7 +26,7 @@ const plexMono = localFont({
 
 // Metadatos SEO mejorados
 export const metadata: Metadata = {
-  metadataBase: new URL('https://deshcodelab.com'),
+  metadataBase: new URL('https://www.deshcode.com'),
   title: {
     default: 'Kalashnikov Bello | Data Analyst & FullStack Developer',
     template: '%s | DeshCode Lab',
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'es_ES',
-    url: 'https://deshcodelab.com',
+    url: 'https://www.deshcode.com',
     siteName: 'DeshCode Lab',
     title: 'Kalashnikov Bello | Data Analyst & FullStack Developer',
     description:
@@ -96,11 +96,7 @@ export const metadata: Metadata = {
     yandex: 'your-yandex-verification-code',
   },
   alternates: {
-    canonical: 'https://deshcodelab.com',
-    languages: {
-      'es-ES': 'https://deshcodelab.com/es',
-      'en-US': 'https://deshcodelab.com/en',
-    },
+    canonical: 'https://www.deshcode.com',
   },
   category: 'technology',
   classification: 'Portfolio profesional',
@@ -186,10 +182,10 @@ export default function RootLayout({
               jobTitle: 'Data Analyst & FullStack Developer',
               description:
                 'Especialista en análisis de datos, desarrollo FullStack y soluciones de Business Intelligence',
-              url: 'https://deshcodelab.com',
+              url: 'https://www.deshcode.com',
               sameAs: [
-                'https://github.com/kalashdev',
-                'https://linkedin.com/in/kalashnikov-bello',
+                'https://github.com/kalashbg-dev',
+                'https://linkedin.com/in/kalashbg',
               ],
               worksFor: {
                 '@type': 'Organization',

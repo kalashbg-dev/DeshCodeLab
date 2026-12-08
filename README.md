@@ -30,10 +30,10 @@ Este proyecto está bajo la Licencia MIT. Ver `LICENSE` para más detalles.
 ## 👨‍💻 Autor
 
 **Kalashnikov Bello**
-- 🐙 [GitHub](https://github.com/kalashdev)
-- 💼 [LinkedIn](https://linkedin.com/in/kalashnikov-bello)
+- 🐙 [GitHub](https://github.com/kalashbg-dev)
+- 💼 [LinkedIn](https://linkedin.com/in/kalashbg)
 - 📧 [Email](mailto:kalashbg.dev@gmail.com)
-- 🌐 [Portfolio](https://deshcodelab.com)
+- 🌐 [Portfolio](https://www.deshcode.com)
 
 ## 🙏 Agradecimientos
 
