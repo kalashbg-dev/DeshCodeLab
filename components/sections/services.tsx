@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLanguage } from '@/context/language-context';
 import { LINK } from '@/components/ui/link-class';
-import { BENCH_VIEW } from '@/components/iso/bench-view';
+import { SERVICE_VIEW } from '@/components/iso/bench-view';
 import { SERVICES, type ServiceId } from '@/lib/services';
 
 export default function Services({ art }: { art: Record<ServiceId, ReactNode> }) {
@@ -48,7 +48,7 @@ export default function Services({ art }: { art: Record<ServiceId, ReactNode> })
               <figure>
                 <svg
                   className="iso-svg"
-                  viewBox={`0 0 ${BENCH_VIEW.width} ${BENCH_VIEW.height}`}
+                  viewBox={`0 0 ${SERVICE_VIEW.width} ${SERVICE_VIEW.height}`}
                   role="img"
                   aria-labelledby={`fig${i + 2}-title fig${i + 2}-desc`}
                 >
