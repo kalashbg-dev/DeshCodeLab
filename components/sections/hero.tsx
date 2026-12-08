@@ -64,7 +64,7 @@ export default function Hero() {
   return (
     <section 
       id="hero"
-      className="relative min-h-[100dvh] md:min-h-0 md:h-auto md:py-20 flex items-center justify-center overflow-hidden bg-background"
+      className="relative min-h-[100dvh] md:min-h-0 md:h-auto md:py-20 flex items-center justify-center overflow-hidden"
       role="banner"
       aria-label="Sección principal"
     >
@@ -206,7 +206,7 @@ export default function Hero() {
                   aria-label="Descargar CV"
                 >
                     <motion.div
-                        className="bg-primary text-primary-foreground p-3 rounded-full shadow-lg hover:bg-accent transition-colors duration-300 active:bg-secondary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                        className="bg-primary text-primary-foreground p-3 rounded-full shadow-lg hover:bg-primary/90 transition-colors duration-300 active:bg-primary/80 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.95 }}
                         role="button"

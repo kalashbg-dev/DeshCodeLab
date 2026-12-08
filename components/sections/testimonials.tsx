@@ -54,7 +54,7 @@ export default function Testimonials() {
   const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 })
 
   return (
-    <div ref={ref} className="py-20 bg-background relative overflow-hidden">
+    <div ref={ref} className="py-20 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -68,7 +68,7 @@ export default function Testimonials() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-primary to-foreground bg-clip-text text-transparent">
             {language === "es" ? "Lo Que Dicen Mis Clientes" : "What My Clients Say"}
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
