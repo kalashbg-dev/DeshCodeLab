@@ -3,6 +3,7 @@ const job = (role, org, when, points) => ({ role, org, when, points });
 
 const es = {
   lang: 'es',
+  certificates: 'Certificados',
   role: 'Analista de Datos y Desarrollador Web Full Stack',
   sections: [
     ['Perfil', [
@@ -72,6 +73,7 @@ const es = {
 
 const en = {
   lang: 'en',
+  certificates: 'Certificates',
   role: 'Data Analyst and Full Stack Web Developer',
   sections: [
     ['Profile', [
