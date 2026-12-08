@@ -15,6 +15,7 @@ export default function WhatsAppButton() {
 
   useEffect(() => {
     const handleScroll = () => setIsVisible(window.scrollY > 300);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
