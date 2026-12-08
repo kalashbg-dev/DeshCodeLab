@@ -43,13 +43,12 @@ export const SERVICE_ART: Record<ServiceId, ReactNode> = {
       [6 + i * 9, 6, i * 17 + 3, 18, 24, 2],
     ])
   ),
-  // Fig. 5: belt with four gantry stations.
+  // Fig. 5: belt with four arm stations (one post each keeps the SVG under 8 KB).
   assistance: figure([
     [0, 0, 0, 124, 22, 4],
     ...four.flatMap((i): Prism[] => [
       [12 + i * 30, 1, 4, 4, 3, 14],
-      [12 + i * 30, 18, 4, 4, 3, 14],
-      [12 + i * 30, 1, 18, 4, 20, 3],
+      [12 + i * 30, 1, 18, 4, 16, 3],
     ]),
   ]),
 };

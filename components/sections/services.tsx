@@ -69,14 +69,16 @@ export default function Services({ art }: { art: Record<ServiceId, ReactNode> })
           ))}
         </ul>
 
-        <p className="mt-10 max-w-[65ch] border-t border-border pt-6 text-xl leading-normal">
-          {es
-            ? '¿Tienes un proyecto en mente? Hablemos sobre cómo puedo ayudarte.'
-            : "Have a project in mind? Let's talk about how I can help you."}{' '}
-          <a href="#contact" className={LINK}>
-            {es ? 'Iniciar Proyecto' : 'Start Project'}
-          </a>
-        </p>
+        <div className="mt-10 border-t border-border pt-6">
+          <p className="max-w-[65ch] text-xl leading-normal">
+            {es
+              ? '¿Tienes un proyecto en mente? Hablemos sobre cómo puedo ayudarte.'
+              : "Have a project in mind? Let's talk about how I can help you."}{' '}
+            <a href="#contact" className={LINK}>
+              {es ? 'Iniciar Proyecto' : 'Start Project'}
+            </a>
+          </p>
+        </div>
       </div>
     </div>
   );
