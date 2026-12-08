@@ -46,6 +46,13 @@ body {
   --input: 30 8% 52%;
   --ring: 191 70% 30%;
   --grid: 38 25% 90%;
+  /* figure tones, Figs. 2-5 only */
+  --fig-larimar: 191 58% 48%;
+  --fig-coral: 12 72% 62%;
+  --fig-amber: 38 82% 60%;
+  --fig-sage: 140 24% 52%;
+  --fig-slate: 205 16% 30%;
+  --fig-ink: 30 12% 10%;
   --radius: 0.125rem;
 }
 
@@ -70,6 +77,12 @@ body {
   --input: 30 6% 46%;
   --ring: 188 50% 60%;
   --grid: 30 8% 14%;
+  --fig-larimar: 188 45% 50%;
+  --fig-coral: 12 58% 58%;
+  --fig-amber: 38 66% 55%;
+  --fig-sage: 140 20% 46%;
+  --fig-slate: 205 14% 28%;
+  --fig-ink: 30 12% 10%;
 }
 
 /* Ensure fonts apply correctly in base layer */

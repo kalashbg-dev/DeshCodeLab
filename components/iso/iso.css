@@ -24,3 +24,34 @@
 @media (prefers-reduced-motion: reduce) {
   [data-station], [data-station] path { transition: none; }
 }
+
+/* Figs. 2-5 only: three faces per solid from one figure tone. */
+.iso-art [data-tone] { --tone: var(--card); }
+.iso-art [data-tone='slate'] { --tone: var(--fig-slate); }
+.iso-art [data-tone='larimar'] { --tone: var(--fig-larimar); }
+.iso-art [data-tone='coral'] { --tone: var(--fig-coral); }
+.iso-art [data-tone='amber'] { --tone: var(--fig-amber); }
+.iso-art [data-tone='sage'] { --tone: var(--fig-sage); }
+.iso-art .iso-top { fill: hsl(var(--tone)); }
+.iso-art .iso-fill, .iso-art .iso-shade { fill: color-mix(in srgb, hsl(var(--tone)), black 28%); }
+.iso-art .iso-shade[data-shade='2'], .iso-art .iso-shade[data-shade='3'] { fill: color-mix(in srgb, hsl(var(--tone)), black 12%); }
+.iso-art [data-tone='paper'] .iso-shade { fill: color-mix(in srgb, hsl(var(--card)), black 12%); }
+.iso-art [data-tone='paper'] .iso-shade[data-shade='2'], .iso-art [data-tone='paper'] .iso-shade[data-shade='3'] { fill: color-mix(in srgb, hsl(var(--card)), black 4%); }
+.iso-art .fig-paper { fill: hsl(var(--card)); }
+.iso-art .fig-slate { fill: hsl(var(--fig-slate)); }
+.iso-art .fig-larimar { fill: hsl(var(--fig-larimar)); }
+.iso-art .fig-coral { fill: hsl(var(--fig-coral)); }
+.iso-art .fig-amber { fill: hsl(var(--fig-amber)); }
+.iso-art .fig-sage { fill: hsl(var(--fig-sage)); }
+.iso-art text.fig-slate { fill: hsl(var(--fig-ink)); }
+.iso-art .fig-deep { fill: color-mix(in srgb, hsl(var(--fig-coral)), black 28%); stroke: hsl(var(--foreground)); }
+.iso-art .fig-edge { stroke: hsl(var(--foreground)); stroke-width: 1px; }
+.iso-art .fig-text { fill: hsl(var(--muted-foreground) / 0.55); }
+.iso-art .fig-slot { fill: hsl(var(--muted)); stroke: hsl(var(--border)); }
+.iso-art .fig-hole { fill: hsl(var(--muted)); stroke: hsl(var(--muted-foreground)); stroke-dasharray: 3 2; }
+.iso-art .fig-s-slate { stroke: color-mix(in srgb, hsl(var(--fig-slate)), hsl(var(--foreground)) 25%); }
+.iso-art .fig-s-larimar { stroke: hsl(var(--fig-larimar)); }
+.iso-art .fig-s-amber { stroke: hsl(var(--fig-amber)); }
+.iso-art .fig-s-coral { stroke: hsl(var(--fig-coral)); }
+.iso-art .fig-glass { stroke: hsl(var(--foreground)); stroke-linecap: round; }
+.iso-art .fig-lens { stroke: hsl(var(--foreground)); fill: hsl(var(--fig-larimar) / 0.25); }
