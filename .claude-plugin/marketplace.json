@@ -1,0 +1,11 @@
+{
+  "name": "deshcode",
+  "owner": { "name": "DeshCodeLab" },
+  "plugins": [
+    {
+      "name": "deshcode-design",
+      "source": "./tools/deshcode-design",
+      "description": "Redesign the DeshCodeLab landing page: orchestrated rebrand, anti-slop review and isometric figures."
+    }
+  ]
+}
