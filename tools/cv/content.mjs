@@ -55,6 +55,8 @@ const es = {
     ]],
     ['Educación y formación', [
       '<b>Licenciatura en Educación, mención Informática Escolar</b> · UASD · En curso',
+      '<b>Bootcamp en Data Science, Python y Machine Learning (240 horas)</b> · Talendig · 2025',
+      '<b>Bootcamp en Desarrollador Full Stack (240 horas)</b> · Talendig · 2024',
       '<b>Habilitación Docente</b> · Universidad Católica de Santo Domingo · 2018',
       '<b>Curso Internacional sobre Liderazgo y Participación Comunitaria</b> · CEINDEM · 2025',
       '<b>Programa de Inglés (B2)</b> · MESCYT',
@@ -122,6 +124,8 @@ const en = {
     ]],
     ['Education and training', [
       '<b>BEd, School Informatics</b> · UASD · In progress',
+      '<b>Data Science, Python and Machine Learning Bootcamp (240 hours)</b> · Talendig · 2025',
+      '<b>Full Stack Developer Bootcamp (240 hours)</b> · Talendig · 2024',
       '<b>Teaching Qualification</b> · Universidad Católica de Santo Domingo · 2018',
       '<b>International Course on Leadership and Community Participation</b> · CEINDEM · 2025',
       '<b>English Program (B2)</b> · MESCYT',
