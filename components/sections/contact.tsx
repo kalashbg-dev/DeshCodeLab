@@ -68,7 +68,7 @@ export default function Contact() {
     setPending(true);
     setErrors([]);
     const data = new FormData(e.currentTarget);
-    const genericError = es ? 'Error al enviar el mensaje' : 'Error sending message';
+    const genericError = es ? `Error al enviar el mensaje. Escríbeme a ${CONTACT_EMAIL}` : `Error sending message. Email me at ${CONTACT_EMAIL}`;
 
     try {
       const result = await submitContactForm({ message: '' }, data);
