@@ -35,12 +35,12 @@ Figure tones (Figs. 2-5 only, never UI):
 
 | var | light | dark |
 |---|---|---|
-| --fig-larimar (lead) | 191 58% 48% | 188 45% 50% |
-| --fig-coral | 12 72% 62% | 12 58% 58% |
-| --fig-amber | 38 82% 60% | 38 66% 55% |
-| --fig-sage | 140 24% 52% | 140 20% 46% |
-| --fig-slate (screens, frames) | 205 16% 30% | 205 14% 28% |
-| --fig-ink (text on amber) | 30 12% 10% | 30 12% 10% |
+| --fig-larimar (lead) | 191 52% 42% | 188 42% 52% |
+| --fig-strong | 191 70% 28% | 191 55% 34% |
+| --fig-light | 191 38% 76% | 188 35% 72% |
+| --fig-soft | 191 18% 58% | 190 14% 48% |
+| --fig-slate (screens, frames) | 30 7% 30% | 30 6% 30% |
+| --fig-ink (text on the light tone) | 30 12% 10% | 30 12% 10% |
 
 The accent covers less than 5% of any viewport: focus, active nav item, link hover underline, selected figure part, primary button and the 1px margin rule. Replace every `text-yellow-400`, `text-green-500`, `text-red-500` and `white/`, `black/` literal with tokens. Contrast ratios must be checked with a tool in build step 1.
 
