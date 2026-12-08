@@ -1,6 +1,6 @@
 import type React from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Outfit, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { Schibsted_Grotesk, IBM_Plex_Mono } from 'next/font/google';
 import '@/styles/globals.css';
 import { LanguageProvider } from '@/context/language-context';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -8,25 +8,18 @@ import { Toaster } from '@/components/ui/toaster';
 import WhatsAppButton from '@/components/whatsapp-button';
 
 // Configuración de fuentes optimizada
-const outfit = Outfit({
+const schibsted = Schibsted_Grotesk({
   subsets: ['latin'],
-  variable: '--font-outfit',
+  weight: ['400', '700'],
+  variable: '--font-sans',
   display: 'swap',
-  preload: true,
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
-  variable: '--font-jakarta',
-  display: 'swap',
-  preload: true,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+  weight: '400',
   variable: '--font-mono',
   display: 'swap',
-  preload: true,
 });
 
 // Metadatos SEO mejorados
@@ -140,17 +133,9 @@ export default function RootLayout({
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${jakarta.variable} ${outfit.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      className={`${schibsted.variable} ${plexMono.variable} scroll-smooth`}
     >
       <head>
-        {/* Preload de recursos críticos */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        
-        {/* DNS prefetch para recursos externos */}
-        <link rel="dns-prefetch" href="//fonts.googleapis.com" />
-        <link rel="dns-prefetch" href="//fonts.gstatic.com" />
-        
         {/* Preload de imágenes críticas */}
         <link rel="preload" as="image" href="/profile.webp" />
         
@@ -175,7 +160,7 @@ export default function RootLayout({
         <meta name="msapplication-config" content="/browserconfig.xml" />
       </head>
       <body
-        className={`${jakarta.className} min-h-screen flex flex-col antialiased bg-background text-foreground`}
+        className="min-h-screen flex flex-col antialiased bg-background text-foreground"
       >
         <ThemeProvider
           attribute="class"

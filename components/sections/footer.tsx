@@ -39,7 +39,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-background border-t border-border relative overflow-hidden">
+    <footer className="border-t border-border relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0">
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -55,7 +55,7 @@ export default function Footer() {
             className="lg:col-span-2"
           >
             <div className="mb-6">
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent mb-2">
+              <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-foreground bg-clip-text text-transparent mb-2">
                 Kalashnikov Bello
               </h3>
               <p className="text-muted-foreground">

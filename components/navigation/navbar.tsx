@@ -110,7 +110,7 @@ export default function Navbar() {
           {/* Logo */}
           <motion.div
             whileHover={{ scale: 1.05 }}
-            className="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent cursor-pointer"
+            className="text-xl font-bold bg-gradient-to-r from-primary to-foreground bg-clip-text text-transparent cursor-pointer"
             onClick={() => scrollToSection('#hero')}
             role="button"
             tabIndex={0}

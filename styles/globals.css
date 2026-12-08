@@ -26,81 +26,50 @@ body {
 }
 
 :root {
-  /*
-   * Light Mode Palette:
-   * Background: #F8FAFC (Slate 50) - Warm/Tech White
-   * Foreground: #0F172A (Slate 900)
-   * Primary: #4F46E5 (Indigo 600) - Electric Indigo
-   * Secondary: #0EA5E9 (Sky 500) - Vivid Azure
-   * Accent: #F59E0B (Amber 500) - Warm/Empathic
-   */
-  --background: 210 40% 98%;      /* Slate 50 */
-  --foreground: 222 47% 11%;      /* Slate 900 */
-
-  --primary: 243 75% 59%;         /* Indigo 600 */
-  --primary-foreground: 210 40% 98%;
-
-  --secondary: 199 89% 48%;       /* Sky 500 */
-  --secondary-foreground: 210 40% 98%;
-
-  --accent: 37 92% 50%;           /* Amber 500 */
-  --accent-foreground: 222 47% 11%;
-
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 243 75% 59%;
-
-  --radius: 0.5rem;
+  --background: 40 33% 96%;
+  --foreground: 30 12% 10%;
+  --muted: 40 25% 92%;
+  --muted-foreground: 30 8% 36%;
+  --card: 40 33% 98%;
+  --popover: 40 33% 98%;
+  --card-foreground: 30 12% 10%;
+  --popover-foreground: 30 12% 10%;
+  --primary: 191 70% 30%;
+  --primary-foreground: 40 33% 96%;
+  --secondary: 35 14% 88%;
+  --secondary-foreground: 30 12% 10%;
+  --accent: 191 40% 90%;
+  --accent-foreground: 191 70% 22%;
+  --destructive: 4 70% 42%;
+  --destructive-foreground: 40 33% 96%;
+  --border: 35 15% 82%;
+  --input: 30 8% 52%;
+  --ring: 191 70% 30%;
+  --grid: 38 25% 90%;
+  --radius: 0.125rem;
 }
 
 .dark {
-  /*
-   * Dark Mode Palette:
-   * Background: #0B1120 (Rich Dark Slate)
-   * Foreground: #E2E8F0 (Slate 200)
-   * Primary: #6366F1 (Indigo 500)
-   * Secondary: #38BDF8 (Sky 400)
-   * Accent: #FBBF24 (Amber 400)
-   */
-  --background: 224 47% 8%;       /* Slate 950 approx */
-  --foreground: 214 32% 91%;      /* Slate 200 */
-
-  --primary: 243 85% 66%;         /* Indigo 500 */
-  --primary-foreground: 222 47% 11%;
-
-  --secondary: 199 94% 60%;       /* Sky 400 */
-  --secondary-foreground: 222 47% 11%;
-
-  --accent: 43 96% 56%;           /* Amber 400 */
-  --accent-foreground: 222 47% 11%;
-
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 75.1%;
-
-  --card: 224 47% 10%;           /* Slightly lighter than background */
-  --card-foreground: 214 32% 91%;
-
-  --popover: 224 47% 10%;
-  --popover-foreground: 214 32% 91%;
-
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 243 85% 66%;
+  --background: 30 10% 9%;
+  --foreground: 40 20% 90%;
+  --muted: 30 8% 13%;
+  --muted-foreground: 38 8% 66%;
+  --card: 30 9% 12%;
+  --popover: 30 9% 12%;
+  --card-foreground: 40 20% 90%;
+  --popover-foreground: 40 20% 90%;
+  --primary: 188 50% 60%;
+  --primary-foreground: 30 10% 9%;
+  --secondary: 30 8% 18%;
+  --secondary-foreground: 40 20% 90%;
+  --accent: 191 30% 18%;
+  --accent-foreground: 188 50% 75%;
+  --destructive: 4 70% 62%;
+  --destructive-foreground: 30 10% 9%;
+  --border: 30 8% 22%;
+  --input: 30 6% 46%;
+  --ring: 188 50% 60%;
+  --grid: 30 8% 14%;
 }
 
 /* Ensure fonts apply correctly in base layer */
@@ -111,6 +80,24 @@ body {
   body {
     @apply bg-background text-foreground font-sans;
     font-feature-settings: "rlig" 1, "calt" 1;
+    font-synthesis: none;
+    text-wrap: pretty;
+    /* 40px major cells of the notebook grid */
+    background-image:
+      linear-gradient(hsl(var(--grid)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  @media (min-width: 1024px) {
+    /* adds the 8px minor cells, fainter than the major lines */
+    body {
+      background-image:
+        linear-gradient(hsl(var(--grid)) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(var(--grid)) 1px, transparent 1px),
+        linear-gradient(hsl(var(--grid) / 0.5) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(var(--grid) / 0.5) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    }
   }
   h1,
   h2,
@@ -119,6 +106,7 @@ body {
   h5,
   h6 {
     @apply font-heading;
+    text-wrap: balance;
   }
 }
 
