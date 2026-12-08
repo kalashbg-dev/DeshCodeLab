@@ -523,6 +523,18 @@ html {
   transform: translateX(2px);
 }
 
+/* One reveal per page; the attribute is only set by JS. */
+[data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+[data-reveal='in'] {
+  transition-property: opacity, transform;
+  transition-duration: 420ms;
+  transition-timing-function: ease-out;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html,
   body {

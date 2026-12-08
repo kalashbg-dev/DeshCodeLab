@@ -1,135 +1,83 @@
-"use client"
+'use client';
 
-import { Button } from "@/components/ui/button"
+import { useEffect, useRef, type ReactNode } from 'react';
+import { useLanguage } from '@/context/language-context';
+import { LINK } from '@/components/ui/link-class';
+import { BENCH_VIEW } from '@/components/iso/bench-view';
+import { SERVICES, type ServiceId } from '@/lib/services';
 
-import { motion } from "framer-motion"
-import { Code, BarChart3, Zap, Globe } from "lucide-react"
-import { useLanguage } from "@/context/language-context"
-import { useIntersectionObserver } from "@/hooks/use-intersection-observer"
-import GlassCard from "@/components/ui/glass-card"
+export default function Services({ art }: { art: Record<ServiceId, ReactNode> }) {
+  const { language } = useLanguage();
+  const es = language === 'es';
+  const listRef = useRef<HTMLUListElement>(null);
 
-const services = [
-  {
-    id: "service-seo",
-    icon: Globe,
-    title: { en: "WordPress & SEO", es: "WordPress y SEO" },
-    description: {
-      en: "Fast, optimized WordPress sites ranking high on search engines.",
-      es: "Sitios WordPress rápidos y optimizados para posicionar alto en buscadores.",
-    },
-    features: ["WordPress", "SEO", "WPO", "Speed Optimization"],
-  },
-  {
-    id: "service-data",
-    icon: BarChart3,
-    title: { en: "Dashboards & Data", es: "Dashboards y Datos" },
-    description: {
-      en: "Interactive dashboards and data analysis to drive your business.",
-      es: "Dashboards interactivos y análisis de datos para impulsar tu negocio.",
-    },
-    features: ["Python", "Power BI", "Data Analysis", "SQL"],
-  },
-  {
-    id: "service-web",
-    icon: Code,
-    title: { en: "Web Development", es: "Desarrollo Web" },
-    description: {
-      en: "Custom web applications focused on extreme performance.",
-      es: "Aplicaciones web personalizadas enfocadas en el rendimiento extremo.",
-    },
-    features: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
-  },
-  {
-    icon: Zap,
-    title: { en: "Virtual Assistance", es: "Asistencia Virtual" },
-    description: {
-      en: "Technical virtual assistance for automated and optimized operations.",
-      es: "Asistencia virtual técnica para operaciones automatizadas y optimizadas.",
-    },
-    features: ["Automation", "Process Optimization", "Tech Support", "CRM"],
-  },
-]
-
-export default function Services() {
-  const { language } = useLanguage()
-  const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 })
+  // The page's one reveal. Only items still below the fold are hidden, so nothing depends on JS to show.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute('data-reveal', 'in');
+        observer.unobserve(target);
+      }
+    });
+    for (const item of Array.from(listRef.current?.children ?? [])) {
+      if (item.getBoundingClientRect().top < window.innerHeight) continue;
+      item.setAttribute('data-reveal', 'pending');
+      observer.observe(item);
+    }
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div ref={ref} className="py-20 relative overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-foreground">
-            {language === "es" ? "Servicios" : "Services"}
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            {language === "es"
-              ? "Soluciones técnicas precisas y enfocadas en resultados."
-              : "Precise, results-focused technical solutions."}
-          </p>
-        </motion.div>
+    <div className="container grid gap-y-4 py-16 md:grid-cols-12 md:gap-x-6 lg:py-24">
+      <div className="md:col-span-10 md:col-start-3">
+        <h2 className="text-[2.75rem] font-bold leading-[1.05]">{es ? 'Servicios' : 'Services'}</h2>
+        <p className="mt-4 max-w-[65ch] text-xl leading-normal">
+          {es ? 'Soluciones técnicas precisas y enfocadas en resultados.' : 'Precise, results-focused technical solutions.'}
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div
-              key={index}
-              id={service.id}
-              initial={{ opacity: 0, y: 50 }}
-              animate={isVisible ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+        <ul ref={listRef} className="mt-10 grid gap-x-6 gap-y-10 lg:grid-cols-2">
+          {SERVICES.map((service, i) => (
+            <li
+              key={service.id}
+              id={`service-${service.id}`}
+              className="border-t border-border pt-6"
+              style={{ transitionDelay: `${i * 40}ms` }}
             >
-              <GlassCard className="p-6 h-full hover:scale-105 transition-all duration-300 group">
-                <div className="flex items-center mb-4">
-                  <div className="p-3 bg-primary/10 rounded-lg mr-4 group-hover:bg-primary/20 transition-colors">
-                    <service.icon className="h-6 w-6 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold">{language === "es" ? service.title.es : service.title.en}</h3>
-                </div>
-
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {language === "es" ? service.description.es : service.description.en}
-                </p>
-
-                <div className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <div key={featureIndex} className="flex items-center text-sm">
-                      <div className="w-2 h-2 bg-primary rounded-full mr-3" />
-                      <span className="text-muted-foreground">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </GlassCard>
-            </motion.div>
+              <figure>
+                <svg
+                  className="iso-svg"
+                  viewBox={`0 0 ${BENCH_VIEW.width} ${BENCH_VIEW.height}`}
+                  role="img"
+                  aria-labelledby={`fig${i + 2}-title fig${i + 2}-desc`}
+                >
+                  <title id={`fig${i + 2}-title`}>{service.title[language]}</title>
+                  <desc id={`fig${i + 2}-desc`}>{service.figure[language]}</desc>
+                  {art[service.id]}
+                </svg>
+                <figcaption className="mt-2 font-mono text-sm text-muted-foreground">Fig. {i + 2}</figcaption>
+              </figure>
+              <h3 className="mt-4 text-[1.75rem] font-bold leading-[1.15]">{service.title[language]}</h3>
+              <p className="mt-4 max-w-[65ch] leading-relaxed">{service.description[language]}</p>
+              <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 font-mono text-sm">
+                {service.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={isVisible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-center mt-16"
-        >
-          <p className="text-lg text-muted-foreground mb-8">
-            {language === "es"
-              ? "¿Tienes un proyecto en mente? Hablemos sobre cómo puedo ayudarte."
-              : "Have a project in mind? Let's talk about how I can help you."}
-          </p>
-          <Button
-            size="lg"
-            onClick={() => {
-              const element = document.getElementById("contact")
-              if (element) element.scrollIntoView({ behavior: "smooth" })
-            }}
-            className="px-8 py-3 rounded-full font-medium transition-all duration-300 hover:scale-105"
-          >
-            {language === "es" ? "Iniciar Proyecto" : "Start Project"}
-          </Button>
-        </motion.div>
+        <p className="mt-10 max-w-[65ch] border-t border-border pt-6 text-xl leading-normal">
+          {es
+            ? '¿Tienes un proyecto en mente? Hablemos sobre cómo puedo ayudarte.'
+            : "Have a project in mind? Let's talk about how I can help you."}{' '}
+          <a href="#contact" className={LINK}>
+            {es ? 'Iniciar Proyecto' : 'Start Project'}
+          </a>
+        </p>
       </div>
     </div>
-  )
+  );
 }

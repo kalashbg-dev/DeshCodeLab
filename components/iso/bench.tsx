@@ -2,29 +2,16 @@
 
 import { useState, type ReactNode } from 'react';
 import { useLanguage } from '@/context/language-context';
+import { SERVICES } from '@/lib/services';
 import './iso.css';
 
-// Features and titles mirror components/sections/services.tsx.
-const STATIONS = [
-  {
-    id: 'data',
-    role: { en: 'Data Analyst', es: 'Analista de Datos' },
-    service: { en: 'Dashboards & Data', es: 'Dashboards y Datos' },
-    features: ['Python', 'Power BI', 'Data Analysis', 'SQL'],
-  },
-  {
-    id: 'web',
-    role: { en: 'Web Developer', es: 'Desarrollador Web' },
-    service: { en: 'Web Development', es: 'Desarrollo Web' },
-    features: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript'],
-  },
-  {
-    id: 'seo',
-    role: { en: 'SEO Optimization', es: 'Optimización SEO' },
-    service: { en: 'WordPress & SEO', es: 'WordPress y SEO' },
-    features: ['WordPress', 'SEO', 'WPO', 'Speed Optimization'],
-  },
-] as const;
+const STATIONS = (
+  [
+    ['data', { en: 'Data Analyst', es: 'Analista de Datos' }],
+    ['web', { en: 'Web Developer', es: 'Desarrollador Web' }],
+    ['seo', { en: 'SEO Optimization', es: 'Optimización SEO' }],
+  ] as const
+).map(([id, role]) => ({ ...SERVICES.find((service) => service.id === id)!, role }));
 
 export const ROLES = STATIONS.map((station) => station.role);
 
@@ -88,7 +75,7 @@ export default function Bench({ art, width, height }: { art: ReactNode; width: n
           href={`#service-${station.id}`}
           className="mt-4 inline-block underline underline-offset-4 hover:decoration-primary hover:decoration-2"
         >
-          {station.service[language]}
+          {station.title[language]}
         </a>
       </div>
     </figure>
