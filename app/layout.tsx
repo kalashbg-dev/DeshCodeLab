@@ -131,7 +131,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      // Matches the English server render; LanguageProvider updates it on the client.
+      lang="en"
       suppressHydrationWarning
       className={`${schibsted.variable} ${plexMono.variable} scroll-smooth`}
     >
